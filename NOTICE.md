@@ -2,7 +2,7 @@
 
 本仓库只包含听页的源代码、必要的运行资源和公开示例，不包含独立词页应用。部署时请保留作者、许可和修改说明。
 
-- 听页的原创代码采用 [AGPL-3.0-only](LICENSE)。Copyright © 2026 kaokaofu-app。请保留源代码获取入口以及相应的许可声明。
+- 听页的原创代码采用 [MIT 许可证](LICENSE)，包括本仓库当前和此前发布版本中的原创代码。允许使用、修改、分发和商业使用，请保留版权和许可声明。Copyright © 2026 kaokaofu-app。
 - 整卷交互源自 [决战四六级](https://github.com/Couldyyy9/cet-website/tree/80d0bcd82bb0abcf4523447d94eb07d6f9522555)，听页适配了题型、音频、答题卡和考后复习。见 [MIT 许可](public/practice/CET-LICENSE.txt) 和 [前端依赖声明](public/practice/THIRD-PARTY.txt)。
 - 研习室的上游为 [DeepTutor](https://github.com/HKUDS/DeepTutor/tree/a3bbcc70b34bd19d603fd1c702cc40c5936105a7)。本仓库提供听页的本地化、权限和共享导航适配器。参见 [Apache 2.0](third-party/DeepTutor/LICENSE) 和 [第三方声明](third-party/DeepTutor/THIRD_PARTY_NOTICES.md)。
 - 图解词汇来自 Word Atlas contributors，采用 CC BY 4.0。听页重新排版、分片和分级。[图文署名与上游链接](public/atlas/NOTICE.txt)。
