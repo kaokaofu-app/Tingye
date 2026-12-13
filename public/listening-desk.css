@@ -1,0 +1,56 @@
+/* 全文与题目共享阅读区，播放时间和传输控制贴住同一个窗口底边。 */
+#studio .studio-heading {min-height:48px;gap:clamp(4px,1.2vw,16px)}
+#studio .studio-heading h1 {flex:1}
+.listen-mode-picker select {
+  min-height:44px;max-width:8.5em;margin:0;padding:0 4px;border:0;
+  background:transparent;color:var(--text);font:500 14px/1.5 var(--body-font);cursor:pointer
+}
+.listen-mode-picker option,.listen-mode-picker optgroup {color:var(--text);background:var(--surface)}
+#studio .studio-playback {flex:1;min-width:0}
+#studio .studio-dock-inner {gap:clamp(4px,1.1vw,16px)}
+#studio .studio-dock .play {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 8px;color:var(--text);background:transparent;border:0;box-shadow:none}
+#studio .studio-dock .play:hover {background:var(--panel)}
+#studio .studio-dock .playback-menu {inset:auto 0 calc(100% + 5px) auto}
+#studio .studio-dock .study-tool-list {inset:auto 0 calc(100% + 5px) auto}
+#studio #ab-history-label:not([hidden]) {display:flex}
+#studio #ab-history {min-width:0;min-height:44px;max-width:72%}
+#studio .studio-dock .studio-playback .time {font-variant-numeric:tabular-nums}
+/* 普通阅读只看进度；需要辨别录音停顿时再打开波形。 */
+#studio .wave-wrap:not(.with-wave) canvas {visibility:hidden}
+#studio .wave-wrap:not(.with-wave)::before,#studio .wave-wrap:not(.with-wave)::after {
+  content:"";position:absolute;top:50%;left:0;height:2px;transform:translateY(-50%);border-radius:2px;pointer-events:none
+}
+#studio .wave-wrap:not(.with-wave)::before {width:100%;background:var(--hairline)}
+#studio .wave-wrap:not(.with-wave)::after {width:var(--played,0%);background:var(--action)}
+#studio[data-listen-mode=intensive] :is(.work-grid,.study-jumps,.studio-dock) {display:none}
+#listening-session:not([hidden]) {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+body[data-route=studio]:has(#studio[data-listen-mode=intensive]) #main {padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(min-width:761px) {
+  #studio .studio-dock .wave-wrap {height:30px}
+}
+@media(max-width:760px) {
+  /* 进度条独占一行，小屏不挤占上一句、下一句和核对按钮的触摸区域。 */
+  body[data-route=studio] {--studio-dock-height:calc(71px + env(safe-area-inset-bottom,0px))}
+  #studio .studio-heading {display:grid;grid-template-columns:minmax(0,1fr) auto 44px}
+  #studio .studio-heading h1 {font-size:16px;text-wrap:balance}
+  #studio #studio-return .outline {width:44px;min-height:44px;justify-content:center;padding:0;font-size:0;gap:0}
+  #studio #studio-return .outline svg {display:block;width:17px;height:17px}
+  #studio .studio-dock-inner {position:relative;gap:3px;padding-top:24px}
+  #studio .studio-dock .studio-playback {gap:0}
+  #studio .studio-dock .time-row {position:absolute;inset:0 var(--studio-gutter) auto;height:24px;gap:7px}
+  #studio .studio-dock .wave-wrap {height:22px}
+  #studio .studio-dock .playback-settings {position:static}
+  #studio .studio-dock .playback-menu {right:var(--studio-gutter)}
+  #studio .studio-dock #study-tools>summary {font-size:0;width:44px;justify-content:center;padding:0;gap:0}
+  #studio .studio-dock .study-tool-list {right:-30px}
+  #studio .studio-dock .question-actions {flex-wrap:nowrap}
+}
+.question-material{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px;color:var(--secondary);font-size:.86rem;font-weight:600}
+.question-material span{font-weight:400}
+.question-help{display:flex;justify-content:flex-start;margin-block:2px 4px}
+.question-help .question-ai{color:var(--action);padding-inline:6px;min-height:var(--tap)}
+.shell :is(.primary,.outline,.soft-button),#dialog .dialog-actions button{border-radius:9px;box-shadow:none}
+.shell :is(.quiet,.icon-btn),#dialog :is(.quiet,.icon-btn){border-radius:8px}
+.shell :is(.quiet,.icon-btn):hover:not(:disabled),#dialog :is(.quiet,.icon-btn):hover:not(:disabled){background:var(--panel);color:var(--text)}
+.shell :is(.primary,.outline,.soft-button,.quiet,.icon-btn):active,#dialog .dialog-actions button:active{transform:none}
+.question-help .question-ai{padding-inline:10px;font-weight:550}

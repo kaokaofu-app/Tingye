@@ -1,0 +1,209 @@
+.skill-attempt {
+  --sa-pad:clamp(16px,2.4vw,30px);
+  color:var(--nb-ink);
+  font:400 16px/1.6 var(--nb-font);
+  overflow-wrap:anywhere;
+}
+.skill-attempt [hidden] {display:none!important}
+
+/* 统一使用站点实际可用宽度。收起侧栏、窄屏平板和浏览器缩放都按内容区切换双栏。 */
+#main:has(.skill-attempt) {max-width:none; padding:0}
+.skill-attempt {
+  --sa-line:1px solid var(--nb-rule);
+  --sa-wash:color-mix(in srgb,var(--nb-mark) 10%,var(--nb-card));
+  container:skillpractice / inline-size;
+  display:flex; flex-direction:column; min-height:410px;
+  height:calc(100dvh - var(--sa-top,0px)); background:var(--nb-paper);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.skill-attempt :is(h1,h2,h3,p) {margin:0; color:inherit; font-family:inherit; letter-spacing:normal}
+.skill-attempt :is(h1,h2,h3) {font-weight:670; line-height:1.42}
+.skill-attempt :is(h1,h2):focus {outline:none}
+.skill-attempt h1 {font-size:21px}
+.skill-attempt h2 {font-size:17px}
+.skill-attempt h3 {font-size:16px}
+.skill-attempt .sa-header,.skill-attempt .sa-panel-title,.skill-attempt .sa-move,
+.skill-attempt .sa-row,.skill-attempt .sa-alert,.skill-attempt .sa-task-count {
+  display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0;
+}
+.skill-attempt :is(.sa-header,.sa-move,.sa-panel-title,.sa-tabs,.sa-alert,.sa-index) {flex:none}
+.skill-attempt .sa-header {padding:14px var(--sa-pad); border-bottom:var(--sa-line); background:var(--nb-atmosphere)}
+.skill-attempt .sa-title {margin-right:auto}
+.skill-attempt .sa-title p,.skill-attempt .sa-summary small,.skill-attempt .sa-task-count small,
+.skill-attempt .sa-guide,.skill-attempt .sa-move span {font-size:14px; color:var(--nb-sub)}
+.skill-attempt .sa-summary {display:grid; justify-items:end; margin-right:8px; font-size:15px; font-variant-numeric:tabular-nums}
+.skill-attempt .sa-summary small {font-size:13px}
+.skill-attempt :is(button[data-sa],button[data-index],button[data-choice],button[data-sa-ref],.reading-switch button) {
+  min-height:44px; min-width:44px; font:560 15px/1.45 var(--nb-font);
+  padding:7px 12px; border-radius:12px; display:inline-flex; justify-content:center;
+  align-items:center; gap:5px; background:transparent; color:var(--nb-link); border:none;
+  cursor:pointer; box-shadow:none; transition:background 150ms,color 150ms;
+}
+.skill-attempt button[data-sa].primary {
+  background:var(--nb-action); color:var(--nb-on-action); padding-inline:18px; border-radius:14px;
+}
+.skill-attempt button[data-sa].outline {background:var(--nb-card); border:var(--sa-line)}
+.skill-attempt button[data-sa]:disabled {cursor:default; opacity:.53}
+.skill-attempt :is(button,input,textarea,summary,.reading-term,.sa-scroll):focus-visible {
+  outline:2px solid var(--nb-focus); outline-offset:2px;
+}
+.skill-attempt .sa-scroll:focus-visible {outline-offset:-3px}
+.skill-attempt .sa-back[data-sa] {background:var(--nb-well); color:var(--nb-ink); border-radius:50%}
+.skill-attempt .sa-alert {
+  background:color-mix(in srgb,var(--nb-bad) 7%,var(--nb-card)); color:var(--nb-bad);
+  border-bottom:var(--sa-line); padding:5px var(--sa-pad); font-size:14px; flex-wrap:wrap;
+}
+.skill-attempt .sa-alert > div {flex:none}
+.skill-attempt .sa-tabs {display:none}
+.skill-attempt .sa-work {display:grid; flex:1; min-height:0; grid-template-columns:minmax(0,1.16fr) minmax(380px,1fr)}
+.skill-attempt .sa-panel {display:flex; flex-direction:column; min-height:0; min-width:0}
+.skill-attempt .sa-source {background:var(--nb-card); border-right:var(--sa-line)}
+.skill-attempt .sa-panel-title {min-height:44px; line-height:1.4}
+.skill-attempt .sa-source .sa-panel-title {margin:14px var(--sa-pad) 2px}
+.skill-attempt .sa-scroll {
+  flex:1; min-height:0; padding:8px var(--sa-pad) 28px; scrollbar-width:thin;
+  overflow:auto; overscroll-behavior:contain; scroll-padding:12px;
+}
+.skill-attempt .sa-scroll [lang=en] {font-family:var(--nb-font)}
+[data-look=warm] .skill-attempt .sa-scroll [lang=en] {font-family:Georgia,var(--serif)}
+.skill-attempt .sa-prose,.skill-attempt .sa-task {font-size:18px; line-height:1.83; color:var(--nb-prose)}
+.skill-attempt .sa-task,.skill-attempt .sa-original p {white-space:pre-line}
+.skill-attempt .sa-prose > p {border-radius:12px; margin:0 -10px 4px; padding:8px 10px}
+.skill-attempt .sa-prose .sa-marked {
+  background:var(--sa-wash); box-shadow:inset 3px 0 var(--nb-mark); color:var(--nb-ink);
+}
+.skill-attempt .sa-segment {display:grid; grid-template-columns:1.65em minmax(0,1fr)}
+.skill-attempt .sa-segment b {color:var(--nb-link)}
+.skill-attempt .sa-gap {
+  color:var(--nb-link); background:var(--nb-well); font:600 .91em/1.4 var(--nb-font);
+  border-radius:9px; padding:5px 9px; margin:2px 3px; min-height:44px; min-width:48px;
+  border:1px solid transparent; vertical-align:baseline;
+}
+.skill-attempt .sa-gap[aria-pressed=true] {background:var(--sa-wash); border-color:currentColor}
+.skill-attempt .sa-index {
+  display:grid; grid-template-columns:repeat(5,minmax(44px,1fr)); gap:6px; padding:16px var(--sa-pad) 10px;
+}
+.skill-attempt .sa-index button {
+  padding:0 3px; position:relative; background:var(--nb-card); border:var(--sa-line);
+  font-weight:580; font-size:15px; color:var(--nb-sub); font-variant-numeric:tabular-nums;
+}
+.skill-attempt .sa-index [data-result=chosen] {background:var(--sa-wash); color:var(--nb-link)}
+.skill-attempt [data-result=correct],.skill-attempt button[data-choice-state=correct] {
+  color:var(--nb-good); background:color-mix(in srgb,var(--nb-good) 9%,var(--nb-card));
+}
+.skill-attempt [data-result=wrong],.skill-attempt button[data-choice-state=wrong] {
+  color:var(--nb-bad); background:color-mix(in srgb,var(--nb-bad) 8%,var(--nb-card));
+}
+.skill-attempt .sa-index :is([data-result=correct],[data-result=wrong],[data-result=chosen])::after {
+  content:"✓"; position:absolute; right:6px; top:2px; color:inherit; font-size:11px;
+}
+.skill-attempt .sa-index [data-result=wrong]::after {content:"×"; font-size:13px}
+.skill-attempt .sa-index [aria-current=true] {border-color:var(--nb-mark); box-shadow:inset 0 0 0 1px var(--nb-mark)}
+.skill-attempt .sa-row {min-height:44px}
+.skill-attempt .sa-row button,.skill-attempt .sa-composition .sa-panel-title button {font-size:14px; padding:2px 6px}
+.skill-attempt .sa-guide {margin:10px 0 14px}
+.skill-attempt .sa-stem {font-size:19px; line-height:1.55; font-weight:550}
+.skill-attempt .sa-context {font-size:16px; line-height:1.7}
+.skill-attempt .sa-context strong {padding-inline:8px; border-bottom:1px solid; color:var(--nb-link)}
+.skill-attempt .sa-options {display:grid; gap:8px}
+.skill-attempt .sa-blank {grid-template-columns:repeat(2,minmax(0,1fr))}
+.skill-attempt .sa-match {grid-template-columns:repeat(5,minmax(0,1fr))}
+.skill-attempt button[data-choice] {
+  text-align:left; color:var(--nb-prose); font-size:16px; font-weight:450;
+  justify-content:flex-start; border:var(--sa-line); background:var(--nb-card); gap:10px; min-height:48px;
+}
+.skill-attempt button[data-choice] b {font:650 14px/1.5 var(--nb-font); flex:none}
+.skill-attempt button[data-choice] svg {margin-left:auto; flex:none}
+.skill-attempt .sa-blank [data-choice] {display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:2px 7px; padding-inline:9px}
+.skill-attempt .sa-blank [data-choice] small {grid-column:2/-1; font-size:12px; color:var(--nb-sub)}
+.skill-attempt .sa-match [data-choice] {justify-content:center; position:relative; padding:0}
+.skill-attempt .sa-match [data-choice] svg {position:absolute; top:3px; right:3px; width:13px; height:13px}
+.skill-attempt button[data-choice][aria-pressed=true]:enabled {
+  border-color:var(--nb-mark); color:var(--nb-link); background:var(--sa-wash); font-weight:550;
+}
+.skill-attempt button[data-choice]:disabled {opacity:1; cursor:default}
+.skill-attempt button[data-choice]:has(small) {color:var(--nb-sub); background:var(--nb-well)}
+.skill-attempt .sa-move {margin:0 var(--sa-pad); padding:9px 0; border-top:var(--sa-line)}
+.skill-attempt .sa-move button {padding-inline:4px}
+.skill-attempt .sa-feedback {border-top:var(--sa-line); margin-top:24px; padding-top:20px}
+.skill-attempt .sa-feedback > p {margin-top:6px; color:var(--nb-sub); font-size:14px}
+.skill-attempt button[data-sa-ref] {color:var(--nb-link); padding:0 4px; font-size:14px}
+.skill-attempt .sa-ref p {color:var(--nb-prose); font-size:16px; line-height:1.7}
+.skill-attempt .reading-switch {display:flex; align-items:center; gap:8px}
+.skill-attempt .reading-switch small {display:none}
+.skill-attempt .reading-switch button[aria-pressed=true] {background:var(--sa-wash)}
+.skill-attempt .reading-term {cursor:pointer; color:inherit; border-radius:4px}
+.skill-attempt .reading-term:is(:hover,:focus-visible) {color:var(--nb-link); text-decoration:underline; text-underline-offset:4px}
+.skill-attempt:is([data-part=writing],[data-part=translation]) .sa-work {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+}
+.skill-attempt .sa-composition {display:flex; flex-direction:column; gap:14px; padding-top:14px}
+.skill-attempt .sa-composition > * {flex:none}
+.skill-attempt .sa-composition textarea {
+  flex:1; min-height:245px; resize:none; width:100%; padding:18px 20px;
+  font-size:18px; line-height:1.72; color:var(--nb-ink); background:var(--nb-card); border:var(--sa-line);
+  border-radius:var(--nb-radius); box-shadow:none; outline-offset:1px;
+}
+.skill-attempt .sa-task-count {font-size:14px; color:var(--nb-sub)}
+.skill-attempt .sa-composition .sa-guide {margin:0}
+.skill-attempt .sa-originals {margin-top:18px}
+.skill-attempt .sa-originals .ref-details,.skill-attempt .sa-original {border-top:var(--sa-line); padding-block:5px; margin:0}
+.skill-attempt .sa-originals summary,.skill-attempt .sa-original summary {
+  cursor:pointer; font:560 15px/1.45 var(--nb-font); color:var(--nb-link); min-height:44px;
+  padding:10px 2px; list-style-position:inside;
+}
+.skill-attempt .sa-original p {font-size:17px; line-height:1.68; padding-bottom:14px; color:var(--nb-prose)}
+.skill-attempt .sa-confirm {
+  width:min(440px,calc(100vw - 32px)); max-width:none; color:var(--nb-ink); padding:24px;
+  margin:auto; border:var(--sa-line); background:var(--nb-card); border-radius:20px; box-shadow:var(--nb-glass-shadow);
+}
+.skill-attempt .sa-confirm h2 {font-size:20px}
+.skill-attempt .sa-confirm p {font-size:15px; margin:14px 0 20px; color:var(--nb-prose); line-height:1.65}
+.skill-attempt .sa-confirm::backdrop {background:rgb(18 23 35 / .30); backdrop-filter:blur(5px)}
+.skill-attempt .sa-confirm > div {display:flex; justify-content:flex-end; flex-wrap:wrap; gap:5px}
+.skill-attempt.sa-unavailable {display:block; height:auto; padding:var(--sa-pad)}
+.skill-attempt.sa-unavailable p {margin-block:12px 22px}
+@container skillpractice (min-width:1050px) {
+  .skill-attempt .sa-blank {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .skill-attempt .sa-index:has([data-index="9"]) {display:flex; gap:4px}
+  .skill-attempt .sa-index:has([data-index="9"]) button {flex:1; min-width:0}
+}
+@container skillpractice (max-width:824px) {
+  .skill-attempt .sa-tabs {display:flex; margin:8px var(--sa-pad); padding:3px; border-radius:14px; background:var(--nb-well)}
+  .skill-attempt .sa-tabs button {flex:1; color:var(--nb-sub); font-weight:550}
+  .skill-attempt .sa-tabs button[aria-pressed=true] {color:var(--nb-ink); background:var(--nb-card); box-shadow:var(--nb-glass-shadow)}
+  .skill-attempt .sa-work {display:block}
+  .skill-attempt .sa-panel {height:100%; border:0}
+  .skill-attempt[data-pane=source] .sa-response,.skill-attempt[data-pane=response] .sa-source {display:none}
+  .skill-attempt .sa-source .sa-panel-title {margin-block:2px 0}
+  .skill-attempt .sa-source .sa-panel-title:not(:has(.reading-switch)) {display:none}
+  .skill-attempt .sa-scroll {padding-block:10px 18px}
+  .skill-attempt .sa-index {padding-block:4px 6px}
+  .skill-attempt .sa-composition {gap:10px}
+}
+@container skillpractice (max-width:560px) {
+  .skill-attempt .sa-header {padding:10px 12px; gap:8px}
+  .skill-attempt .sa-title h1 {font-size:17px}
+  .skill-attempt .sa-title p {font-size:12px}
+  .skill-attempt .sa-header button.primary,.skill-attempt .sa-header button.outline {padding:6px 10px; font-size:14px}
+  .skill-attempt .sa-summary {font-size:13px; margin-right:1px; white-space:nowrap}
+  .skill-attempt .sa-summary small {font-size:12px}
+  .skill-attempt .sa-prose,.skill-attempt .sa-task,.skill-attempt .sa-scroll textarea {font-size:17px}
+  .skill-attempt .sa-composition textarea {padding:12px 14px}
+  .skill-attempt .sa-alert {gap:0; padding-top:10px}
+  .skill-attempt .sa-tabs {margin:6px 12px}
+  .skill-attempt .sa-move {padding-block:4px}
+}
+@media (hover:hover) {
+  .skill-attempt :is(button[data-sa],button[data-choice],button[data-index],button[data-sa-ref]):not(:disabled,.primary,[aria-pressed=true]):hover {background:var(--nb-well)}
+  .skill-attempt button.primary:not(:disabled):hover {background:color-mix(in srgb,var(--nb-action) 88%,var(--nb-ink))}
+}
+@media (prefers-reduced-motion:reduce) {
+  .skill-attempt :is(button[data-sa],button[data-choice],button[data-sa-ref],button[data-index]) {transition:none}
+}
+@media (forced-colors:active) {
+  .skill-attempt :is(button[data-choice],button[data-index],.sa-gap) {border:1px solid ButtonText}
+  .skill-attempt :is(button[data-choice][aria-pressed=true],[aria-current=true]) {outline:2px solid Highlight}
+}
+
+

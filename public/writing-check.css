@@ -1,0 +1,46 @@
+/* 与修订稿共用纸张、文字和交互颜色。先给一个检查入口，有结果后才展开一条建议。 */
+.wc-box {
+  container:writing-check / inline-size;
+  color:var(--nb-ink);font:400 14px/1.6 var(--nb-font);
+  min-inline-size:0;margin-block:6px 14px;overflow-wrap:anywhere;
+}
+.wc-box [hidden] {display:none}
+.wc-box .wc-bar,.wc-box .wc-fixes,.wc-box .wc-tools {
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;
+}
+.wc-box button,.wc-box summary {
+  color:var(--nb-link);cursor:pointer;min-height:44px;max-width:100%;
+  font:550 14px/1.5 var(--nb-font);border:0;border-radius:11px;background:none;
+  padding:8px 6px;white-space:normal;overflow-wrap:anywhere;
+}
+.wc-box button:is([data-wc="run"],[data-wc="apply"]) {
+  background:var(--nb-well);padding-inline:14px;
+}
+.wc-box .wc-note,.wc-box .wc-status {font-size:13px;line-height:1.55;color:var(--nb-sub)}
+.wc-box .wc-status {margin:6px 0}
+.wc-box .wc-status:empty,.wc-box .wc-fixes:empty {display:none}
+.wc-box .wc-detail {border-inline-start:3px solid var(--nb-rule);padding-inline-start:14px;scroll-margin-block-end:18px}
+.wc-box .wc-detail p {line-height:1.65;font-size:14px;margin:6px 0;color:var(--nb-sub)}
+.wc-box .wc-line {
+  font:500 17px/1.7 var(--nb-font);white-space:pre-wrap;unicode-bidi:plaintext;
+  max-height:10em;overflow:auto;
+}
+.wc-box mark {
+  color:var(--nb-ink);font-weight:650;background:var(--nb-well);
+  text-decoration:underline var(--nb-link) 2px;text-underline-offset:.18em;
+}
+.wc-box .wc-tools {gap:4px 8px}
+.wc-box .wc-tools button {padding-inline:5px}
+.wc-box .wc-fixes {margin-top:10px}
+.wc-box .wc-fixes bdi {font-weight:650}
+.wc-box .wc-detail summary {color:var(--nb-sub);font-size:13px;padding:11px 4px}
+.wc-box :is(button,summary):focus-visible {outline:2px solid var(--nb-link);outline-offset:-2px}
+@media(hover:hover) {
+  .wc-box button:hover,.wc-box summary:hover {text-decoration:underline;text-underline-offset:3px}
+}
+@container writing-check (max-width:315px) {
+  .wc-box .wc-bar,.wc-box .wc-tools {column-gap:8px}
+  .wc-box .wc-note {flex:1 1 110px}
+  .wc-box .wc-detail {padding-inline-start:8px}
+  .wc-box .wc-tools button {padding-inline:4px}
+}

@@ -1,0 +1,685 @@
+{
+  "id": "ubc-study-abroad",
+  "title": "留学广告可信吗？",
+  "subtitle": "Too Good to Be True",
+  "collection": "UBC 开放教材",
+  "type": "生活对话",
+  "level": "中高级",
+  "source": {
+    "name": "UBC Okanagan · Media Literacy",
+    "url": "https://education.ok.ubc.ca/research-partnerships/english-as-an-additional-language/eal-oer/",
+    "rights": "Derek Coldwell、Manveen Kaur Singla 与英属哥伦比亚大学 Okanagan School of Education（2024）。 录音、原题及本页改编采用 CC BY-NC-SA 4.0。原音保留，新增逐句时间轴、中文译解与词条。仅限非商业分享，并须署名及相同方式共享。",
+    "public": true,
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "credit": "Derek Coldwell、Manveen Kaur Singla 与英属哥伦比亚大学 Okanagan School of Education（2024）。",
+    "workbook": "https://education.ok.ubc.ca/wp-content/uploads/sites/96/2024/08/Media-literacy-workbook.pdf",
+    "answerKey": "https://education.ok.ubc.ca/wp-content/uploads/sites/96/2024/09/Media-literacy-answer-key.pdf",
+    "recording": "https://education.ok.ubc.ca/wp-content/uploads/sites/96/2024/09/Track-1-Too-good-to-be-True_Taylor-edit.mp3",
+    "sourceRecordingSha256": "68c4e2fab4299e8ad46b654580ef46590cd53f7d2aeecd8b6b5ebbcd9cb4ff5d",
+    "originalSection": "Media Literacy, Track 1, Activity H, p. 12–13.",
+    "questionOrigin": "原教材单选题，题号保留在 originalNumber，答案按原作者答案册核对。"
+  },
+  "audio": {
+    "src": "/content/open/ubc-study-abroad.mp3",
+    "duration": 98.09,
+    "peaks": [
+      0.587,
+      0.492,
+      0.524,
+      0.532,
+      0.394,
+      0.666,
+      0.379,
+      0.319,
+      0.328,
+      0.766,
+      0.36,
+      0.462,
+      0.401,
+      0.382,
+      0.413,
+      0.319,
+      0.248,
+      0.204,
+      0.855,
+      0.497,
+      1.0,
+      0.569,
+      0.334,
+      0.417,
+      0.508,
+      0.585,
+      0.461,
+      0.177,
+      0.734,
+      0.823,
+      0.767,
+      0.736,
+      0.742,
+      0.278,
+      0.315,
+      0.361,
+      0.397,
+      0.557,
+      0.502,
+      0.455,
+      0.343,
+      0.56,
+      0.698,
+      0.745,
+      0.719,
+      0.777,
+      0.605,
+      0.375,
+      0.82,
+      0.313,
+      0.464,
+      0.339,
+      0.491,
+      0.561,
+      0.412,
+      0.599,
+      0.291,
+      0.426,
+      0.335,
+      0.467,
+      0.565,
+      0.752,
+      0.565,
+      0.531,
+      0.062,
+      0.298,
+      0.51,
+      0.466,
+      0.556,
+      0.323,
+      0.369,
+      0.253,
+      0.296,
+      0.44,
+      0.242,
+      0.566,
+      0.794,
+      0.784,
+      0.197,
+      0.679,
+      0.639,
+      0.727,
+      0.597,
+      0.091,
+      0.115,
+      0.224,
+      0.278,
+      0.253,
+      0.445,
+      0.4,
+      0.31,
+      0.424,
+      0.418,
+      0.273,
+      0.457,
+      0.502,
+      0.502,
+      0.589,
+      0.504,
+      0.258,
+      0.66,
+      0.375,
+      0.384,
+      0.214,
+      0.334,
+      0.384,
+      0.403,
+      0.484
+    ],
+    "sha256": "68c4e2fab4299e8ad46b654580ef46590cd53f7d2aeecd8b6b5ebbcd9cb4ff5d"
+  },
+  "sentences": [
+    {
+      "id": "s01",
+      "start": 2.86,
+      "end": 7.16,
+      "speaker": "Anna",
+      "en": "Hey, did you see that ad posted on Instagram about studying in Dubai?",
+      "zh": "嘿，你看到 Instagram 上那条去迪拜留学的广告了吗？"
+    },
+    {
+      "id": "s02",
+      "start": 7.16,
+      "end": 10.05,
+      "speaker": "Ryan",
+      "en": "No, I didn't see anything on my feed lately.",
+      "zh": "没看到，我最近刷动态时没见到这个。"
+    },
+    {
+      "id": "s03",
+      "start": 10.05,
+      "end": 11.3,
+      "speaker": "Ryan",
+      "en": "Can you show it to me?",
+      "zh": "能给我看看吗？"
+    },
+    {
+      "id": "s04",
+      "start": 11.3,
+      "end": 12.5,
+      "speaker": "Anna",
+      "en": "Here it is.",
+      "zh": "就是这个。"
+    },
+    {
+      "id": "s05",
+      "start": 12.5,
+      "end": 15.91,
+      "speaker": "Anna",
+      "en": "Doesn't it look like a pretty sweet deal for studying abroad?",
+      "zh": "这个留学项目看起来不是挺划算的吗？"
+    },
+    {
+      "id": "s06",
+      "start": 15.91,
+      "end": 17.39,
+      "speaker": "Ryan",
+      "en": "Bruh, I dunno.",
+      "zh": "我说，我可拿不准。"
+    },
+    {
+      "id": "s07",
+      "start": 17.39,
+      "end": 18.87,
+      "speaker": "Ryan",
+      "en": "It looks pretty sus to me.",
+      "zh": "我觉得它挺可疑的。"
+    },
+    {
+      "id": "s08",
+      "start": 18.87,
+      "end": 19.95,
+      "speaker": "Ryan",
+      "en": "You think it's real?",
+      "zh": "你觉得这是真的？"
+    },
+    {
+      "id": "s09",
+      "start": 19.95,
+      "end": 25.23,
+      "speaker": "Anna",
+      "en": "Yeah, look, it says it's the number one rated English school for international students!",
+      "zh": "是啊，你看，上面说这是最受国际学生好评的英语学校！"
+    },
+    {
+      "id": "s10",
+      "start": 25.23,
+      "end": 27.79,
+      "speaker": "Ryan",
+      "en": "But it doesn't even say the name of that school!",
+      "zh": "可广告连学校的名字都没写！"
+    },
+    {
+      "id": "s11",
+      "start": 27.79,
+      "end": 29.07,
+      "speaker": "Ryan",
+      "en": "I dunno, fam.",
+      "zh": "朋友，我还是拿不准。"
+    },
+    {
+      "id": "s12",
+      "start": 29.07,
+      "end": 30.31,
+      "speaker": "Ryan",
+      "en": "It doesn't look legit.",
+      "zh": "看起来不太靠谱。"
+    },
+    {
+      "id": "s13",
+      "start": 30.31,
+      "end": 32.57,
+      "speaker": "Anna",
+      "en": "Well, what's wrong with it?",
+      "zh": "那它到底有什么问题？"
+    },
+    {
+      "id": "s14",
+      "start": 32.57,
+      "end": 37.12,
+      "speaker": "Anna",
+      "en": "It says to book now by clicking the link or email for more information.",
+      "zh": "上面写着点链接就能立刻预订，也可以发邮件了解详情。"
+    },
+    {
+      "id": "s15",
+      "start": 37.12,
+      "end": 42.97,
+      "speaker": "Ryan",
+      "en": "Well, first of all, it says you don't need a credit card and to pay by Amazon gift cards or PayPal.",
+      "zh": "首先，它说不用信用卡，要用亚马逊礼品卡或 PayPal 付款。"
+    },
+    {
+      "id": "s16",
+      "start": 42.97,
+      "end": 44.42,
+      "speaker": "Ryan",
+      "en": "That is so sus.",
+      "zh": "这也太可疑了。"
+    },
+    {
+      "id": "s17",
+      "start": 44.42,
+      "end": 47.31,
+      "speaker": "Anna",
+      "en": "Bro, why are you gaslighting me?",
+      "zh": "你干吗说得好像是我的判断有问题？"
+    },
+    {
+      "id": "s18",
+      "start": 47.31,
+      "end": 49.92,
+      "speaker": "Anna",
+      "en": "You're just jealous that I found it first!",
+      "zh": "你就是嫉妒我先发现了它！"
+    },
+    {
+      "id": "s19",
+      "start": 49.92,
+      "end": 51.11,
+      "speaker": "Anna",
+      "en": "It's so cheap!",
+      "zh": "多便宜啊！"
+    },
+    {
+      "id": "s20",
+      "start": 51.11,
+      "end": 53.13,
+      "speaker": "Anna",
+      "en": "It can't hurt to try it.",
+      "zh": "试试又没什么损失。"
+    },
+    {
+      "id": "s21",
+      "start": 53.13,
+      "end": 54.59,
+      "speaker": "Ryan",
+      "en": "Don't get salty.",
+      "zh": "先别恼火啊。"
+    },
+    {
+      "id": "s22",
+      "start": 54.59,
+      "end": 56.16,
+      "speaker": "Ryan",
+      "en": "I'm just trying to look out for you.",
+      "zh": "我只是想帮你留个心眼。"
+    },
+    {
+      "id": "s23",
+      "start": 56.16,
+      "end": 58.4,
+      "speaker": "Ryan",
+      "en": "Sometimes things are too good to be true.",
+      "zh": "有些事好得让人难以相信，可能就是假的。"
+    },
+    {
+      "id": "s24",
+      "start": 58.4,
+      "end": 67.96,
+      "speaker": "Anna",
+      "en": "Yeah, okay, I guess the part about first-class flights and food included is a little sketchy and sounds like it would cost a lot of money.",
+      "zh": "好吧，包头等舱和餐食这一点确实有点可疑，听起来成本就很高。"
+    },
+    {
+      "id": "s25",
+      "start": 67.96,
+      "end": 68.88,
+      "speaker": "Ryan",
+      "en": "Totally.",
+      "zh": "就是啊。"
+    },
+    {
+      "id": "s26",
+      "start": 68.88,
+      "end": 71.15,
+      "speaker": "Ryan",
+      "en": "And there are a few spelling mistakes in the ad.",
+      "zh": "而且广告里还有几处拼写错误。"
+    },
+    {
+      "id": "s27",
+      "start": 71.15,
+      "end": 75.65,
+      "speaker": "Ryan",
+      "en": "It's also from a weird email address that looks like some random person made it.",
+      "zh": "发件地址也很奇怪，像是哪个人随手注册的邮箱。"
+    },
+    {
+      "id": "s28",
+      "start": 75.65,
+      "end": 78.3,
+      "speaker": "Anna",
+      "en": "Huh, I think you're right.",
+      "zh": "嗯，我觉得你说得对。"
+    },
+    {
+      "id": "s29",
+      "start": 78.3,
+      "end": 82.0,
+      "speaker": "Anna",
+      "en": "Oh man, it's probably a scam.",
+      "zh": "哎，这很可能是个骗局。"
+    },
+    {
+      "id": "s30",
+      "start": 82.0,
+      "end": 86.11,
+      "speaker": "Anna",
+      "en": "Sorry for acting so out of pocket and getting ticked off.",
+      "zh": "抱歉，我刚才的反应有些过分，还冲你发了火。"
+    },
+    {
+      "id": "s31",
+      "start": 86.11,
+      "end": 89.24,
+      "speaker": "Anna",
+      "en": "I was just so excited to study abroad for cheap.",
+      "zh": "我只是想到能花很少的钱出国学习，就特别激动。"
+    },
+    {
+      "id": "s32",
+      "start": 89.24,
+      "end": 90.49,
+      "speaker": "Ryan",
+      "en": "It's no big deal.",
+      "zh": "没什么大不了的。"
+    },
+    {
+      "id": "s33",
+      "start": 90.49,
+      "end": 93.29,
+      "speaker": "Ryan",
+      "en": "We all get sucked in by scams or fake news sometimes.",
+      "zh": "我们谁都有被骗局或假新闻蒙住的时候。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q2",
+      "originalNumber": 2,
+      "prompt": "What do you think the slang word “SKETCHY” might mean?",
+      "options": [
+        "artistic",
+        "illegitimate/dangerous",
+        "Expensive",
+        "Difficult"
+      ],
+      "answer": 1,
+      "evidence": [
+        "s24",
+        "s29"
+      ],
+      "explanation": "两人本以为留学项目便宜，后来发现它竟然还包头等舱和餐食。成本和报价对不上，让 Anna 怀疑广告的真实性。",
+      "optionNotes": [
+        "artistic 是有艺术感，这里谈的是可信度。",
+        "过分优厚的承诺让人起疑，符合这个词在对话里的意思。",
+        "原声确实提到成本高，但 sketchy 描述的是她对广告的判断。",
+        "两人没有讨论课程难度。"
+      ]
+    },
+    {
+      "id": "q3",
+      "originalNumber": 3,
+      "prompt": "What does the person mean when they describe the opportunity as a \"PRETTY SWEET DEAL\"?",
+      "options": [
+        "They believe it's a delicious deal.",
+        "They think it's a good bargain.",
+        "They think it's an expensive offer.",
+        "They believe it's a sour deal."
+      ],
+      "answer": 1,
+      "evidence": [
+        "s05",
+        "s19"
+      ],
+      "explanation": "Anna 一开始很心动，后面又说项目实在便宜。sweet 修饰 deal 时说的是条件诱人、价格划算。",
+      "optionNotes": [
+        "这里的 sweet 没有描述食物的味道。",
+        "good bargain 表示划算，与她后来强调价格低相呼应。",
+        "她此刻认为报价很低。",
+        "sour 描写味道，与交易条件无关。"
+      ]
+    },
+    {
+      "id": "q4",
+      "originalNumber": 4,
+      "prompt": "How does the friend feel about the opportunity when they describe it as \"pretty SUS\"?",
+      "options": [
+        "They believe it's trustworthy.",
+        "They think it's suspicious.",
+        "They believe it's sustainable.",
+        "They think it's surprising."
+      ],
+      "answer": 1,
+      "evidence": [
+        "s07",
+        "s08"
+      ],
+      "explanation": "Ryan 刚说完 sus，就追问对方是不是真信这个广告。sus 是 suspicious 的口语缩写。",
+      "optionNotes": [
+        "trustworthy 意为可靠，和追问的语气相反。",
+        "suspicious 正好对应 sus。",
+        "两人没有讨论可持续性。",
+        "surprising 只表示意外，无法说明他为何追问真假。"
+      ]
+    },
+    {
+      "id": "q5",
+      "originalNumber": 5,
+      "prompt": "“It doesn't look LEGIT.” What does \"LEGIT\" most likely mean?",
+      "options": [
+        "Legal",
+        "Legitimate",
+        "Legendary",
+        "Liable"
+      ],
+      "answer": 1,
+      "evidence": [
+        "s10",
+        "s12"
+      ],
+      "explanation": "Ryan 发现广告没写校名，因此觉得它不像正规项目。口语里的 legit 来自 legitimate。",
+      "optionNotes": [
+        "legal 强调法律许可；本句在判断广告是否真实可靠。",
+        "legitimate 指真实、正规的，和上一句关于校名的质疑相接。",
+        "legendary 指传奇的。",
+        "liable 常指负有责任或有可能。"
+      ]
+    },
+    {
+      "id": "q6",
+      "originalNumber": 6,
+      "prompt": "What reason does the one friend give for doubting the legitimacy of the opportunity?",
+      "options": [
+        "The advertisement lacks specific details about the school",
+        "The advertisement offers to pay with credit cards",
+        "The advertisement promises luxurious accommodations",
+        "The advertisement is written in a foreign language"
+      ],
+      "answer": 0,
+      "evidence": [
+        "s10"
+      ],
+      "explanation": "广告自称学校排名第一，Ryan 却连校名都没看到。这条具体缺失直接说明了他的疑虑。",
+      "optionNotes": [
+        "连校名都没有，正是广告缺乏学校具体信息的例子。",
+        "广告实际要求用礼品卡或 PayPal 付款。",
+        "对话提到的是头等舱和餐食，没提豪华住宿。",
+        "两人没有质疑广告使用的语言。"
+      ]
+    },
+    {
+      "id": "q7",
+      "originalNumber": 7,
+      "prompt": "What does the one friend imply when they accuse the other of \"GASLIGHTING\" them?",
+      "options": [
+        "They are accusing the person of manipulating them or causing them to doubt themself.",
+        "They are accusing the person of providing gas.",
+        "They are accusing the person of misunderstanding.",
+        "They are accusing the person of being silly."
+      ],
+      "answer": 0,
+      "evidence": [
+        "s17",
+        "s18"
+      ],
+      "explanation": "Anna 觉得 Ryan 的连番质疑让她怀疑自己的判断，接着又指责他嫉妒她。gaslighting 指操纵别人，让其怀疑自己的感受或判断。",
+      "optionNotes": [
+        "这正好说出了 Anna 当时的指责。",
+        "gaslighting 在这里整体作为动词使用，和供气无关。",
+        "单纯误解没有体现让别人怀疑自己的含义。",
+        "她没有在指责 Ryan 犯傻。"
+      ]
+    },
+    {
+      "id": "q8",
+      "originalNumber": 8,
+      "prompt": "When the one friend tells the other, \"Don't get SALTY,\" what does \"SALTY\" likely mean?",
+      "options": [
+        "Angry/annoyed",
+        "Sad",
+        "Tired",
+        "Happy"
+      ],
+      "answer": 0,
+      "evidence": [
+        "s21",
+        "s22",
+        "s30"
+      ],
+      "explanation": "Anna 刚刚指责 Ryan 嫉妒她。Ryan 想让她别生气，又解释自己只是好意提醒。",
+      "optionNotes": [
+        "angry/annoyed 符合两人刚起争执的语境。",
+        "此处的反应是恼火。",
+        "没有人在谈疲劳。",
+        "指责别人嫉妒与快乐无关。"
+      ]
+    },
+    {
+      "id": "q9",
+      "originalNumber": 9,
+      "prompt": "What do you think it means when the friend apologizes for acting \"OUT OF POCKET\"?",
+      "options": [
+        "They apologize for being out of money.",
+        "They apologize for being unreasonable.",
+        "They apologize for being unavailable.",
+        "They apologize for being out of touch."
+      ],
+      "answer": 1,
+      "evidence": [
+        "s30"
+      ],
+      "explanation": "Anna 把 out of pocket 和 getting ticked off 放在一起，为自己发火和出言过分道歉。",
+      "optionNotes": [
+        "不要被 pocket 的字面意思带偏；她在回顾自己的态度。",
+        "unreasonable 准确概括她刚才过分的反应。",
+        "她一直在和 Ryan 交谈。",
+        "这里没有断联或不了解情况的意思。"
+      ]
+    },
+    {
+      "id": "q10",
+      "originalNumber": 10,
+      "prompt": "How does the one friend react when the other expresses doubts?",
+      "options": [
+        "They accuse them of being envious",
+        "They apologize for not considering the doubts",
+        "They ignore the others’ concerns",
+        "They get angry and defensive"
+      ],
+      "answer": 0,
+      "evidence": [
+        "s18"
+      ],
+      "explanation": "原题问朋友当时具体怎么回应。Anna 明说对方只是嫉妒自己先发现了这则广告；标准答案取这个可直接听出的指责。",
+      "optionNotes": [
+        "envious 与原声里的 jealous 同义。",
+        "她的道歉发生在两人发现广告有问题以后。",
+        "她直接反驳了对方。",
+        "这概括了她的情绪，A 更精确地对应了说出口的话。"
+      ]
+    },
+    {
+      "id": "q11",
+      "originalNumber": 11,
+      "prompt": "What ultimately convinces both people that the opportunity is likely a scam?",
+      "options": [
+        "The advertisement's promise of first-class flights and free food",
+        "The presence of spelling mistakes in the ad",
+        "The suspicious email address associated with the advertisement",
+        "All of the above"
+      ],
+      "answer": 3,
+      "evidence": [
+        "s24",
+        "s26",
+        "s27"
+      ],
+      "explanation": "Anna 指出包头等舱和餐食的成本太高，Ryan 又指出拼写有误，发件地址也不正规。三处原声分别支持前三项。",
+      "optionNotes": [
+        "这是第一条线索，后面还有两条。",
+        "Ryan 的确提到拼写错误，这仅是其中一条。",
+        "发件地址也令人起疑，但题目还列出了另两条真线索。",
+        "三个细节都能在相邻的几句话中找到。"
+      ]
+    },
+    {
+      "id": "q12",
+      "originalNumber": 12,
+      "prompt": "What do you think the friend meant when they said, \"It's no big deal, we all get sucked in by scams or fake news sometimes\"?",
+      "options": [
+        "They are admitting to being fooled by scams in the past",
+        "They are reassuring them that we all make mistakes sometimes",
+        "They are blaming them for falling for the scam",
+        "They are suggesting that scams are common occurrence"
+      ],
+      "answer": 1,
+      "evidence": [
+        "s32",
+        "s33"
+      ],
+      "explanation": "Anna 已经在道歉，Ryan 用 we all 把自己也放进来，意在宽慰朋友，告诉她谁都有可能犯这种错。",
+      "optionNotes": [
+        "他没讲自己上当的具体经历。",
+        "no big deal 和 we all 一起起到安慰的作用。",
+        "他的语气在减轻她的内疚。",
+        "这句话的交际目的在安慰朋友；谈骗局是否普遍只是字面的一部分。"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "term": "a sweet deal",
+      "meaning": "划算的交易；很实惠的条件"
+    },
+    {
+      "term": "sus",
+      "meaning": "可疑的；suspicious 的口语缩写"
+    },
+    {
+      "term": "look out for someone",
+      "meaning": "留心照看某人；替某人着想"
+    },
+    {
+      "term": "too good to be true",
+      "meaning": "好得令人难以置信，往往暗示有问题"
+    },
+    {
+      "term": "get sucked in",
+      "meaning": "被卷进去；受骗上当"
+    },
+    {
+      "term": "out of pocket",
+      "meaning": "（本段口语）言行过分、出格"
+    }
+  ],
+"wordTimings":{"s01":[0,106,106,126,126,140,140,154,154,174,174,192,192,226,226,242,242,278,278,316,316,356,356,376,376,430],"s02":[0,110,110,118,118,138,138,154,154,180,180,194,194,208,208,234,234,289],"s03":[0,38,38,50,50,66,66,78,78,86,86,118],"s04":[0,58,58,70,70,98],"s05":[0,64,64,78,78,96,96,114,114,124,124,142,142,192,192,226,226,246,246,274,274,340],"s06":[0,86,86,98,98,148],"s07":[0,24,24,40,40,62,62,96,96,112,112,132],"s08":[0,32,32,50,50,70,70,108],"s09":[0,118,118,138,138,152,152,182,182,236,236,246,246,266,266,292,292,320,320,354,354,386,386,404,404,442,442,528],"s10":[0,54,54,88,88,114,114,126,126,148,148,162,162,180,180,192,192,208,208,234],"s11":[0,60,60,96,96,128],"s12":[0,20,20,46,46,58,58,116],"s13":[0,116,116,136,136,172,172,196,196,218],"s14":[0,46,46,86,86,132,132,152,152,176,176,194,194,222,222,242,242,272,272,302,302,338,338,364,364,382,382,432],"s15":[0,94,94,112,112,124,124,152,152,168,168,186,186,198,198,214,214,226,226,238,238,260,260,290,290,338,338,350,350,366,366,386,386,438,438,468,468,500,500,520,520,585],"s16":[0,44,44,56,56,80,80,144],"s17":[0,118,118,144,144,166,166,180,180,256,256,288],"s18":[0,74,74,94,94,130,130,154,154,162,162,190,190,204,204,236],"s19":[0,58,58,70,70,119],"s20":[0,56,56,106,106,118,118,134,134,162,162,196],"s21":[0,66,66,78,78,146],"s22":[0,32,32,46,46,60,60,72,72,90,90,102,102,120,120,138],"s23":[0,66,66,98,98,114,114,126,126,144,144,154,154,164,164,194],"s24":[0,124,124,196,196,228,228,262,262,308,308,336,336,360,360,416,416,456,456,482,482,506,506,550,550,578,578,590,590,606,606,676,676,738,738,784,784,808,808,822,822,834,834,862,862,878,878,892,892,904,904,932],"s25":[0,92],"s26":[0,36,36,50,50,60,60,70,70,80,80,112,112,142,142,164,164,176,176,216],"s27":[0,80,80,108,108,130,130,140,140,168,168,196,196,234,234,252,252,268,268,284,284,304,304,334,334,378,378,402,402,426],"s28":[0,130,130,136,136,170,170,202,202,234],"s29":[0,82,82,192,192,214,214,260,260,292,292,370],"s30":[0,82,82,124,124,154,154,200,200,226,226,238,238,268,268,294,294,324,324,360,360,408],"s31":[0,48,48,68,68,90,90,108,108,146,146,168,168,198,198,230,230,250,250,278],"s32":[0,56,56,68,68,88,88,106],"s33":[0,34,34,44,44,60,60,86,86,104,104,118,118,164,164,178,178,200,200,224,224,252]}
+}

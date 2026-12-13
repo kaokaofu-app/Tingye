@@ -1,0 +1,45 @@
+/* 仅在生词导入弹窗按需加载。复用当前阅读风格、夜间主题和按钮状态。 */
+#dialog[data-kind=word-import] {
+  width:min(534px,calc(100vw - 24px));
+  max-height:calc(100dvh - 24px);
+  overscroll-behavior:contain;
+}
+#word-import {min-width:0;font:400 14px/1.55 var(--nb-font)}
+#word-import :is(button,select,summary,.wi-header) {min-height:44px}
+#word-import :is(button,select,input,summary):focus-visible {outline:2px solid var(--nb-focus);outline-offset:2px}
+#word-import :is(button,select):disabled {opacity:.52;cursor:default}
+#word-import .wi-pick {display:flex;align-items:center;gap:14px;padding-block:4px 14px}
+#word-import .wi-pick button {display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+#word-import [data-wi=filename] {font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:var(--nb-sub)}
+#word-import [data-wi=format] {border-top:1px solid var(--nb-rule)}
+#word-import summary {cursor:pointer;align-content:center;color:var(--nb-link);font-size:13px;line-height:1.55}
+#word-import .wi-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#word-import .wi-pair label {min-width:0;margin:0;font-size:13px}
+#word-import .wi-pair select {min-width:0;width:100%;padding:5px 8px;overflow:hidden;text-overflow:ellipsis;
+  color:var(--nb-ink);background-color:var(--nb-card);border:1px solid var(--nb-rule);border-radius:10px}
+#word-import [data-wi=format] .wi-pair {margin-bottom:14px}
+#word-import .wi-header {display:flex;align-items:center;gap:8px;width:fit-content;cursor:pointer}
+#word-import .wi-header input {margin:0;width:17px;height:17px;accent-color:var(--nb-action)}
+#word-import .wi-total {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  min-height:42px;border-top:1px solid var(--nb-rule)}
+#word-import .wi-total>span {display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;color:var(--nb-sub)}
+#word-import .wi-total small {font-size:13px}
+#word-import .wi-total button {padding:0;min-width:44px;justify-content:center;color:var(--nb-link)}
+#word-import .wi-sample {background:var(--nb-well);border-radius:12px;overflow-wrap:anywhere;max-height:30dvh;overflow:auto}
+#word-import .wi-sample>div {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:9px 12px;
+  align-items:start;white-space:pre-wrap}
+#word-import .wi-sample>div+div {border-top:1px solid var(--nb-rule)}
+#word-import .wi-sample strong {font-weight:600}
+#word-import .wi-sample span {color:var(--nb-sub)}
+#word-import [data-wi=skips] ul {margin:0 0 12px;padding-inline-start:19px;font-size:13px;color:var(--nb-sub)}
+#word-import [data-wi=policy] {font-size:13px;margin:8px 0 0;color:var(--nb-sub)}
+#word-import .word-status {font-size:14px;color:var(--nb-bad);overflow-wrap:anywhere;margin:8px 0}
+#word-import .word-status:empty {display:none}
+#word-import .dialog-actions {padding-top:0;margin-top:12px}
+@media(max-width:520px){
+  #dialog[data-kind=word-import] .dialog-inner {padding:16px}
+  #word-import .wi-pair {gap:8px}
+  #word-import .wi-pair select {padding-inline:6px;font-size:16px}
+  #word-import .wi-pick {gap:10px}
+  #word-import .wi-sample>div {padding:8px 10px;gap:8px}
+}

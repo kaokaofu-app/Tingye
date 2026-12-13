@@ -1,0 +1,276 @@
+/* 研习室沿用自己的主题选择、工作区和权限；此处只将组件映射到听页共用的纸色。 */
+:root.tingye-workspace[data-ui-layout] {
+  --font-sans: var(--nb-font);
+  --font-serif: var(--nb-font);
+  --dt-page-title-font: var(--nb-font);
+  --background: var(--nb-paper);
+  --foreground: var(--nb-ink);
+  --card: var(--nb-card);
+  --card-foreground: var(--nb-ink);
+  --popover: var(--nb-paper);
+  --popover-foreground: var(--nb-ink);
+  --primary: var(--nb-action);
+  --primary-foreground: var(--nb-on-action);
+  --secondary: var(--nb-card);
+  --secondary-foreground: var(--nb-prose);
+  --muted: var(--nb-well);
+  --muted-foreground: var(--nb-sub);
+  --accent: var(--nb-well);
+  --accent-foreground: var(--nb-ink);
+  --border: var(--nb-rule);
+  --input: var(--nb-rule);
+  --ring: var(--nb-focus);
+  --surface-raised: var(--nb-paper);
+  --success: var(--nb-good);
+  --success-surface: var(--nb-good-bg);
+  --destructive: var(--nb-bad);
+  --destructive-foreground: var(--nb-paper);
+  --dt-radius-sm: 8px;
+  --dt-radius-md: 11px;
+  --dt-radius-lg: 16px;
+}
+.tingye-workspace body {background:var(--nb-paper);color:var(--nb-ink);font-family:var(--nb-font)}
+.tingye-workspace .dt-product-sidebar {
+  --dt-nav-row:38px;--dt-nav-text:14px;--dt-nav-gap:10px;--dt-nav-radius:10px;
+  color:var(--nb-prose);background:color-mix(in srgb,var(--nb-card) 65%,var(--nb-paper));border-color:var(--nb-rule);
+}
+.tingye-workspace :is(.dt-navigation-row.is-active,.dt-category-bar [role="tab"].is-active) {color:var(--nb-link)}
+.tingye-workspace :is(.dt-category-pill,.dt-navigation-row.is-active) {background:var(--nb-well)}
+.tingye-workspace .dt-navigation-heading h2 {font-weight:600;color:var(--nb-sub)}
+.tingye-workspace .dt-page-title {color:var(--nb-ink);font-family:var(--nb-font);letter-spacing:-.035em}
+.tingye-workspace .dt-page-header {padding-bottom:14px;border-bottom:1px solid var(--nb-rule)}
+.tingye-workspace .dt-page-grid {gap:14px}
+.tingye-workspace .surface-card {border:1px solid var(--nb-rule);border-radius:16px;background:var(--nb-card);box-shadow:none}
+.tingye-workspace .study-welcome {width:100%;max-width:720px;align-items:flex-start;justify-content:flex-start;gap:12px}
+.tingye-workspace .study-welcome>img {display:none}
+.study-welcome .study-room-name {display:block;margin-bottom:11px;color:var(--nb-sub);font:600 13px/1.5 var(--nb-font)}
+.tingye-workspace .study-welcome h1 {min-width:0;font:700 clamp(26px,3.3vw,42px)/1.18 var(--nb-font);letter-spacing:-.04em;text-align:start}
+.tingye-workspace .study-welcome h1>span:last-child {max-width:44rem;margin-top:12px;font:400 15px/1.65 var(--nb-font);color:var(--nb-sub)}
+.tingye-workspace .study-welcome a {color:var(--nb-link);text-underline-offset:3px;white-space:nowrap}
+.tingye-workspace .study-welcome-wrap {padding-bottom:26px}
+:root.tingye-workspace[data-ui-layout] .dt-composer-surface {
+  background:var(--nb-card);border:1px solid var(--nb-rule);border-radius:var(--nb-radius);box-shadow:none;
+}
+:root.tingye-workspace[data-ui-layout] .dt-composer-surface:focus-within {
+  border-color:var(--nb-focus);box-shadow:0 0 0 1px color-mix(in srgb,var(--nb-focus) 16%,transparent);
+}
+:root.tingye-workspace[data-ui-layout] .dt-composer-surface textarea {font:400 16px/1.55 var(--nb-font);color:var(--nb-ink)}
+.tingye-workspace .dt-composer-surface textarea::placeholder {color:var(--nb-sub)}
+.tingye-workspace .dt-composer-tray {background:var(--nb-paper);border-color:var(--nb-rule);box-shadow:none}
+/* 实心按钮沿用组件的 primary-foreground，避免笔记与学习页出现蓝底蓝字。 */
+.tingye-workspace :is(.dt-nav-icon,.dt-palette-icon) {color:var(--nb-link)}
+.tingye-workspace .dt-palette-item[aria-selected=true] {background:var(--nb-tint)}
+.tingye-workspace.theme-glass body {background:var(--nb-paper)}
+.tingye-workspace :is(.surface-card,.dt-composer-tray) {backdrop-filter:none}
+.tingye-workspace .chat-preview-shell {background-color:var(--nb-paper);background-image:var(--nb-atmosphere);background-size:100% 380px;background-repeat:no-repeat}
+.tingye-workspace :is(.dt-product-sidebar,.dt-palette,.dt-popover,.dt-composer-tray,.dt-chat-head),
+:root.tingye-workspace[data-ui-layout] .dt-composer-surface {
+  background:var(--nb-glass-raised);border-color:var(--nb-glass-line);box-shadow:var(--nb-glass-shadow);
+  -webkit-backdrop-filter:var(--nb-blur);backdrop-filter:var(--nb-blur);
+}
+.tingye-workspace :is(.dt-product-sidebar,.dt-composer-tray,.dt-chat-head) {background:var(--nb-glass)}
+.tingye-workspace .dt-chat-head {box-shadow:none}
+.tingye-workspace :is(.dt-page-bar,[data-desktop-main]>div.md\:hidden:first-child) {
+  background:var(--nb-glass);border-color:var(--nb-glass-line);
+  -webkit-backdrop-filter:var(--nb-blur);backdrop-filter:var(--nb-blur);
+}
+/* 学习、笔记和日历共用的载入状态也对齐正文。空的 Suspense 占位不额外画指示器。 */
+.tingye-workspace [data-desktop-main]>.min-h-0>[aria-busy=true]:not(:empty) {
+  display:flex;align-items:center;gap:10px;padding:24px clamp(16px,3vw,40px);
+  font:500 14px/1.6 var(--nb-font);color:var(--nb-sub);
+}
+.tingye-workspace [data-desktop-main]>.min-h-0>[aria-busy=true]:not(:empty)::before {
+  content:"";flex:none;width:15px;height:15px;box-sizing:border-box;border:2px solid var(--nb-rule);
+  border-inline-start-color:var(--nb-link);border-radius:50%;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .tingye-workspace [data-desktop-main]>.min-h-0>[aria-busy=true]:not(:empty)::before {animation:nb-study-loading .85s linear infinite}
+  @keyframes nb-study-loading {to {transform:rotate(1turn)}}
+}
+.tingye-workspace .dt-product-sidebar {box-shadow:inset -1px 0 var(--nb-glass-line)}
+.tingye-workspace .dt-composer-surface:focus-within {border-color:var(--nb-focus)}
+@media(max-width:767px) {
+  .tingye-workspace .study-welcome-wrap {padding-bottom:18px}
+  .tingye-workspace .study-welcome h1>span:last-child {font-size:14px}
+  .tingye-workspace .dt-navigation-row {min-height:44px}
+}
+@media(max-height:565px) {
+  /* 软键盘或横屏会压缩问候区，优先把高度留给草稿和发送工具。 */
+  .tingye-workspace .study-welcome-wrap {padding-bottom:6px}
+  .tingye-workspace .study-welcome .study-room-name {display:none}
+}
+/* 在听页提供导航后归还整列空间，页面自身的工具栏和目录照常显示。 */
+html[data-shared-navigation] :is([data-desktop-sidebar], [data-study-mobile-nav]) {display:none!important}
+
+/* 研习、退出对话和听页共用文字、对比度与圆角。笔记正文在紧凑高度下仍可独立滚动。 */
+html[data-study-closed] body {visibility:hidden!important}
+.ty-review,.ty-exit,.ty-auth-failure {color:var(--nb-ink);font:400 15px/1.65 var(--nb-font)}
+.ty-review {height:100%;overflow:auto;overscroll-behavior:contain;scroll-padding:24px}
+.ty-sheet {max-width:752px;padding:clamp(20px,4dvh,52px) clamp(16px,4vw,40px) max(36px,env(safe-area-inset-bottom));margin:auto}
+.ty-mini,.ty-title,.ty-save,.ty-exit>div,.ty-tags {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ty-mini,.ty-title {justify-content:space-between}
+.ty-mini span,.ty-picker,.ty-review button,.ty-exit button,.ty-auth-failure button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font:500 14px/1.4 var(--nb-font)}
+.ty-mini span,.ty-sub,.ty-review small {color:var(--nb-sub)}
+.ty-mini span {letter-spacing:.025em}
+.ty-title h1 {font:680 clamp(28px,3.4vw,38px)/1.4 var(--nb-font);letter-spacing:-.035em;margin:4px 0 12px}
+.ty-sub {font:400 14px/1.7 var(--nb-font);margin:4px 0 0}
+.ty-review fieldset,.ty-writing>label {display:block;padding:0;border:0;margin:22px 0 9px;min-width:0}
+.ty-writing>label,.ty-review legend {font:600 16px/1.6 var(--nb-font)}
+.ty-review legend {margin:0 0 9px}
+.ty-review small {font-size:13px;font-weight:400;margin-left:6px}
+.ty-review button,.ty-picker,.ty-exit button,.ty-auth-failure button {padding:0 13px;border-radius:12px;color:var(--nb-link);cursor:pointer;background:transparent;border:none;transition:background-color .18s}
+.ty-mini button,.ty-picker {margin-right:-12px}
+.ty-picker {position:relative}
+.ty-picker select {position:absolute;inset:0;max-width:100%;opacity:0;cursor:pointer}
+.ty-review .ty-tags button {color:var(--nb-prose);background:var(--nb-well);border-radius:22px}
+.ty-review button:enabled:hover,.ty-exit button:enabled:hover,.ty-picker:hover,.ty-review .ty-tags button[aria-pressed=true] {background:var(--nb-tint);color:var(--nb-link)}
+.ty-review .ty-tags button[aria-pressed=true] {box-shadow:inset 0 0 0 1.5px var(--nb-link)}
+.ty-review textarea {display:block;width:100%;border:1px solid var(--nb-rule);border-radius:15px;background:var(--nb-card);color:var(--nb-ink);font:400 16px/1.65 var(--nb-font);padding:12px 16px;resize:vertical;min-height:74px}
+.ty-review textarea::placeholder {color:var(--nb-sub);opacity:1}
+.ty-save {margin:20px 0 14px}
+.ty-review button.ty-primary {background:var(--nb-action);color:var(--nb-on-action);padding-inline:18px}
+.ty-review button.ty-primary:enabled:hover {color:var(--nb-on-action);background:color-mix(in srgb,var(--nb-action),var(--nb-ink) 14%)}
+.ty-review button:disabled,.ty-exit button:disabled {opacity:.55;cursor:default}
+.ty-material {margin-top:10px;border:1px solid var(--nb-rule);background:var(--nb-card);border-radius:16px}
+.ty-material summary {display:flex;gap:10px;align-items:center;min-height:50px;padding:12px 15px;cursor:pointer}
+.ty-material span {font-weight:560;overflow-wrap:anywhere;flex:1}
+.ty-material svg {flex:none;color:var(--nb-link)}
+.ty-material[open] summary svg:last-child {transform:rotate(180deg)}
+.ty-material>div {white-space:pre-line;margin:0 16px 15px;padding-top:12px;border-top:1px solid var(--nb-rule);overflow-wrap:anywhere;font-size:16px;color:var(--nb-prose)}
+.ty-material small {display:block;margin:2px 0 0}
+html[data-shared-navigation] [data-desktop-main]:has(.ty-review) .ty-page-bar {display:none!important}
+@media(min-width:970px) {
+  .ty-sheet:has(.ty-material) {max-width:1192px}
+  .ty-desk:has(.ty-material) {display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1fr);gap:clamp(28px,4vw,58px);align-items:start;padding-top:16px}
+  .ty-desk:has(.ty-material) :is(fieldset,.ty-material) {margin-top:0}
+  .ty-material>div {font-size:17px;line-height:1.78}
+  .ty-writing {min-width:0}
+}
+.ty-exit {position:fixed;margin:auto;width:min(410px,calc(100vw - 32px));border:1px solid var(--nb-rule);border-radius:22px;padding:24px;background:var(--nb-card);box-shadow:0 12px 46px #0002}
+.ty-exit::backdrop {background:#0d10164a;backdrop-filter:blur(5px)}
+.ty-exit h2 {font:640 21px/1.4 var(--nb-font);margin:0 0 10px}
+.ty-exit p {color:var(--nb-sub);margin-bottom:20px}
+.ty-exit>div {justify-content:flex-end}
+.ty-exit button:last-child {color:var(--nb-bad);background:var(--nb-bad-bg);font-weight:600}
+.ty-issue,.ty-exit p[role=alert] {color:var(--nb-bad)}
+.ty-auth-failure {margin:32px}
+.ty-legal {display:flex;flex-wrap:wrap;gap:20px;margin-top:14px;color:var(--nb-link);font-size:14px}
+.ty-legal a {display:inline-flex;align-items:center;min-height:44px}
+.ty-legal a:hover {text-decoration:underline;text-underline-offset:4px}
+:is(.ty-review,.ty-exit) :is(textarea,button,summary,div):focus-visible,.ty-picker:focus-within {outline:2px solid var(--nb-focus);outline-offset:3px}
+@media(max-width:520px) {
+  .ty-sheet {padding-top:8px}
+  .ty-review .ty-tags button {padding-inline:10px}
+  .ty-review .ty-tags {gap:6px}
+  .ty-review fieldset,.ty-writing>label {margin-top:16px}
+}
+
+/* 收藏夹沿用听页的字号、对比度和触摸区域。手机退出操作独占一行，不挤压说明。 */
+.tingye-workspace :is(.dt-fav-record-meta,.dt-fav-card-sub,.dt-fav-card-sub .dt-record-time,.dt-fav-card time,.dt-fav-record time) {
+  font-size:13px;color:var(--nb-sub);opacity:1
+}
+.tingye-workspace :is(.dt-fav-icon-button,.dt-fav-button,.dt-fav-card-edit,.dt-fav-search,[data-study-exit]) {min-height:44px}
+.tingye-workspace :is(.dt-fav-icon-button,.dt-fav-card-edit) {min-width:44px}
+.tingye-workspace .dt-fav-search input {font-size:15px}
+.tingye-workspace .dt-fav-search input::placeholder {color:var(--nb-sub);opacity:1}
+.tingye-workspace .dt-fav-record-title {font-size:16px;line-height:1.5;color:var(--nb-ink)}
+.tingye-workspace .dt-fav-card-title {font-size:16px;color:var(--nb-ink)}
+.tingye-workspace .dt-fav-record.is-open {border-color:var(--nb-rule);box-shadow:none}
+.tingye-workspace .ty-readback {font:400 16px/1.7 var(--nb-font);color:var(--nb-prose)}
+.ty-note-lines {max-width:73ch;overflow-wrap:anywhere;white-space:pre-wrap}
+.ty-note-lines h3,.ty-note-lines>div:first-child {font:600 16px/1.7 var(--nb-font);color:var(--nb-ink);margin-bottom:6px}
+.ty-note-lines .ty-answer-line {display:flex;align-items:flex-start;gap:6px;margin-block:4px}
+.ty-answer-line>span:first-child {min-width:20px;color:var(--nb-sub)}
+.ty-note-lines .ty-pick {font-weight:500;color:var(--nb-ink)}
+.ty-note-lines .ty-answer-line+.ty-pick {margin-top:12px}
+.ty-note-lines .ty-break {height:16px}
+.ty-readback .ty-download {display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-top:12px;color:var(--nb-link);font-size:14px}
+.ty-readback .ty-download:hover {text-decoration:underline;text-underline-offset:3px}
+.tingye-workspace [data-study-exit] {white-space:nowrap;flex:none;color:var(--nb-bad);font-size:14px}
+.tingye-workspace div:has(>[data-study-exit]) {gap:20px}
+@media(max-width:680px) {
+  .tingye-workspace .dt-fav-record-body {padding-inline:16px}
+  .tingye-workspace div:has(>[data-study-exit]) {flex-direction:column;align-items:stretch;gap:12px;padding:16px}
+  .tingye-workspace [data-study-exit] {justify-content:center}
+}
+
+/* 旁月日期仍可点击。保留对比度，用字重和色调区别本月。 */
+.tingye-workspace .dt-cal-mini-day[data-outside]:not([aria-current="date"]) {
+  opacity:1;color:var(--nb-sub)
+}
+.tingye-workspace .dt-cal-mini-day:not([data-outside]) {font-weight:600}
+.tingye-workspace .dt-cal-calendar-item .dt-cal-calendar-row {padding-right:36px;min-height:36px}
+.tingye-workspace .dt-cal-calendar-more {width:32px;height:32px;padding:8px;top:2px}
+.tingye-workspace .dt-cal-calendar-menu {top:36px}
+/* 用透明触控区包住色点，保持轻量，同时给移动端和键盘留够操作空间。 */
+.tingye-workspace .dt-cal-colors {display:flex;max-width:100%;flex-wrap:wrap;gap:0}
+.tingye-workspace .dt-cal-colors button {display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;background:none;box-shadow:none;padding:0}
+.tingye-workspace .dt-cal-colors button:hover {transform:none;background:var(--nb-well)}
+.tingye-workspace .dt-cal-colors button::before {content:'';width:18px;height:18px;border-radius:50%;background:var(--ev)}
+.tingye-workspace .dt-cal-colors button[aria-checked=true] {box-shadow:none}
+.tingye-workspace .dt-cal-colors button[aria-checked=true]::before {box-shadow:0 0 0 3px var(--nb-card),0 0 0 5px var(--ev)}
+.tingye-workspace .dt-cal-month-body {overflow-y:auto;overscroll-behavior:contain}
+.tingye-workspace .dt-cal-week {min-height:80px}
+.tingye-workspace .dt-cal-more {left:1px;right:1px;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.tingye-workspace .dt-cal-chip {border-radius:8px;font-size:12px}
+.tingye-workspace .dt-cal-chip-title {white-space:normal;display:-webkit-box;line-height:1.4;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (pointer:coarse) {
+  .tingye-workspace .dt-cal-calendar-item .dt-cal-calendar-row {padding-right:48px;min-height:44px}
+  .tingye-workspace .dt-cal-calendar-more {width:44px;height:44px;top:0}
+  .tingye-workspace .dt-cal-calendar-menu {top:44px}
+}
+
+/* 复盘本共用听页的色板和行长。只在列表保留主操作，文件夹和筛选在内容出现后再展示。 */
+.ty-shelf {margin:0 auto;max-width:864px;overflow-wrap:anywhere;color:var(--nb-ink);font:400 16px/1.6 var(--nb-font)}
+.ty-shelf button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:0 10px;background:none;color:var(--nb-link);font:550 14px/1.45 var(--nb-font);border:0;border-radius:13px;cursor:pointer}
+.ty-shelf button:disabled {opacity:.6;cursor:default}
+.ty-shelf button:enabled:hover,.ty-shelf .ty-filters button[aria-pressed=true] {background:var(--nb-tint);color:var(--nb-link)}
+.ty-shelf button:focus-visible,.ty-shelf-tools label:focus-within {outline:2px solid var(--nb-focus);outline-offset:2px}
+.ty-shelf button svg,.ty-shelf label svg {flex:none}
+.ty-shelf-head,.ty-folders,.ty-folder,.ty-shelf-tools,.ty-shelf-tools label,.ty-filters,.ty-shelf-summary,.ty-shelf-meta {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ty-shelf-head {justify-content:space-between;gap:16px;margin-bottom:24px}
+.ty-shelf h1 {font:680 clamp(28px,3.4vw,38px)/1.3 var(--nb-font);letter-spacing:-.035em;margin:0}
+.ty-shelf h2 {font:660 19px/1.45 var(--nb-font);margin:0}
+.ty-shelf button.ty-write {background:var(--nb-action);color:var(--nb-on-action);padding:0 18px;border-radius:24px}
+.ty-shelf button.ty-write:enabled:hover {background:color-mix(in srgb,var(--nb-action),var(--nb-ink) 14%);color:var(--nb-on-action)}
+.ty-shelf-empty {display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:clamp(40px,10dvh,100px) 0}
+.ty-shelf-empty>svg {color:var(--nb-link);margin-bottom:8px}
+.ty-shelf-empty h2 {font-size:22px}
+.ty-shelf-empty p {max-width:31em;color:var(--nb-sub);line-height:1.75;margin:0 0 8px}
+.ty-shelf-empty button + button {margin-top:-8px}
+.ty-folders {margin:0 0 24px}
+.ty-folder {flex-wrap:nowrap;gap:0;max-width:100%;background:var(--nb-well);border-radius:14px}
+.ty-folder button:first-child {padding-left:14px;color:var(--nb-prose);min-width:0}
+.ty-folder button:first-child span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ty-folder button:last-child {flex:0 0 44px;color:var(--nb-sub)}
+.ty-folder small {flex:none;font-size:13px;font-weight:400;color:var(--nb-sub)}
+.ty-shelf-tools {justify-content:space-between;gap:6px}
+.ty-shelf-tools label {flex:1 0 164px;min-height:46px;flex-wrap:nowrap;min-width:0;background:var(--nb-card);border:1px solid var(--nb-rule);border-radius:16px;padding:0 13px;color:var(--nb-sub)}
+.ty-shelf-tools input {flex:auto;min-width:0;width:0;min-height:44px;font:inherit;border:none;background:none;color:var(--nb-ink);outline:none}
+.ty-shelf-tools input::placeholder {color:var(--nb-sub);opacity:1}
+.ty-filters {gap:4px;padding:12px 0}
+.ty-filters button {color:var(--nb-sub);font-weight:500;border-radius:22px}
+.ty-filters button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--nb-link)}
+.ty-shelf-summary {min-height:56px;color:var(--nb-sub);font-size:14px;border-bottom:1px solid var(--nb-rule)}
+.ty-shelf-summary h2 {color:var(--nb-ink)}
+.ty-shelf-summary button {margin-left:auto}
+.ty-rows {list-style:none;padding:0;margin:0}
+.ty-rows li {border-bottom:1px solid var(--nb-rule)}
+.ty-rows li button {display:flex;align-items:flex-start;flex-direction:column;position:relative;gap:5px;width:100%;color:var(--nb-ink);padding:18px 30px 18px 4px;text-align:left}
+.ty-rows li button>strong {font-weight:620;font-size:17px}
+.ty-rows li svg {position:absolute;top:calc(50% - 9px);right:6px;color:var(--nb-sub)}
+.ty-rows .ty-shelf-meta {font-weight:400;font-variant-numeric:tabular-nums;font-size:13px;color:var(--nb-sub)}
+.ty-shelf-meta strong {font-weight:550;color:var(--nb-link)}
+.ty-shelf-line {font-weight:400;font-size:15px;color:var(--nb-prose);line-height:1.65}
+.ty-shelf .ty-more {display:flex;margin:12px auto 0}
+.ty-shelf-help {color:var(--nb-sub);font-size:14px;margin-top:24px;line-height:1.75}
+@media(max-width:540px){
+  .ty-shelf-head {margin-bottom:16px}
+  .ty-shelf-tools label {flex-basis:146px;padding:0 10px}
+  .ty-shelf-tools>button {padding-inline:6px}
+  .ty-folders {margin-bottom:16px}
+  .ty-shelf .ty-filters button {padding-inline:9px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ty-shelf button:enabled {transition:background-color 160ms ease,color 160ms ease}
+}

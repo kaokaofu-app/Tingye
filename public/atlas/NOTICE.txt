@@ -1,0 +1,10 @@
+词光 · Word Atlas
+Word Atlas contributors — CC BY 4.0
+https://github.com/designfuchen/word-atlas/tree/2aac45ea5de6252554d28e40085a88bd5c24c462
+https://github.com/designfuchen/word-atlas/blob/2aac45ea5de6252554d28e40085a88bd5c24c462/CONTENT_LICENSE.md
+https://creativecommons.org/licenses/by/4.0/
+
+词条、插画均来自以上开源基础版。我们将原始词条和 WebP 插画重新编排、分片，
+合并义项以供检索，并将四条用法提示改为日常表达。高中及四级标记按词页的高中重点、补筛及四级核心词头匹配。
+上游词条及画面由 AI 生成，经过自动校验，尚未逐条人工审校，分级仅供参考。
+本图册没有收录上游的合成音频，未替换任何真题录音。原作者未为本站背书。

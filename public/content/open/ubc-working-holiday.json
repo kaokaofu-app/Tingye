@@ -1,0 +1,438 @@
+{
+  "id": "ubc-working-holiday",
+  "title": "去打工度假，要攒多少钱？",
+  "subtitle": "Working Holiday",
+  "collection": "UBC 开放教材",
+  "type": "生活对话",
+  "level": "中高级",
+  "source": {
+    "name": "UBC Okanagan · Media Literacy",
+    "url": "https://education.ok.ubc.ca/research-partnerships/english-as-an-additional-language/eal-oer/",
+    "rights": "Derek Coldwell、Manveen Kaur Singla 与英属哥伦比亚大学 Okanagan School of Education（2024）。 录音、原题及本页改编采用 CC BY-NC-SA 4.0。原音保留，新增逐句时间轴、中文译解与词条。仅限非商业分享，并须署名及相同方式共享。",
+    "public": true,
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "credit": "Derek Coldwell、Manveen Kaur Singla 与英属哥伦比亚大学 Okanagan School of Education（2024）。",
+    "workbook": "https://education.ok.ubc.ca/wp-content/uploads/sites/96/2024/08/Media-literacy-workbook.pdf",
+    "answerKey": "https://education.ok.ubc.ca/wp-content/uploads/sites/96/2024/09/Media-literacy-answer-key.pdf",
+    "recording": "https://education.ok.ubc.ca/wp-content/uploads/sites/96/2024/08/Track-3-Working-Holiday.wav",
+    "sourceRecordingSha256": "f10671e4fe479d413d66c9672afce6d0659a9a498ce81f46fabcd4e9f303c6cd",
+    "originalSection": "Media Literacy, Track 3, Activity M, p. 19.",
+    "questionOrigin": "原教材单选题，题号保留在 originalNumber，答案按原作者答案册核对。"
+  },
+  "audio": {
+    "src": "/content/open/ubc-working-holiday.mp3",
+    "duration": 74.204,
+    "peaks": [
+      0.425,
+      0.361,
+      0.312,
+      0.38,
+      0.276,
+      0.363,
+      0.482,
+      0.681,
+      0.489,
+      0.148,
+      0.508,
+      0.391,
+      0.5,
+      0.002,
+      0.186,
+      0.255,
+      0.226,
+      0.203,
+      0.157,
+      0.121,
+      0.424,
+      0.56,
+      0.46,
+      0.314,
+      0.179,
+      0.404,
+      0.503,
+      0.608,
+      0.471,
+      0.012,
+      0.144,
+      0.201,
+      0.251,
+      0.292,
+      0.239,
+      0.179,
+      0.096,
+      0.64,
+      0.284,
+      0.28,
+      0.325,
+      1.0,
+      0.327,
+      0.347,
+      0.579,
+      0.459,
+      0.473,
+      0.37,
+      0.318,
+      0.087,
+      0.112,
+      0.151,
+      0.16,
+      0.151,
+      0.231,
+      0.254,
+      0.223,
+      0.169,
+      0.177,
+      0.101,
+      0.268,
+      0.52,
+      0.676,
+      0.223,
+      0.503,
+      0.446,
+      0.42,
+      0.331,
+      0.521,
+      0.013,
+      0.17,
+      0.097,
+      0.257,
+      0.231,
+      0.232,
+      0.15,
+      0.246,
+      0.118,
+      0.097,
+      0.379,
+      0.85,
+      0.289,
+      0.399,
+      0.575,
+      0.077,
+      0.546,
+      0.557,
+      0.208,
+      0.391,
+      0.206,
+      0.129,
+      0.152,
+      0.153,
+      0.436,
+      0.429,
+      0.283,
+      0.207,
+      0.137,
+      0.328,
+      0.703,
+      0.234,
+      0.356,
+      0.134,
+      0.209,
+      0.324,
+      0.331,
+      0.355,
+      0.408
+    ],
+    "sha256": "0724feba15600a406d8dc7dae5f3487686c8306a17f72c2c2291b6a3c2671fbf"
+  },
+  "sentences": [
+    {
+      "id": "s01",
+      "start": 2.96,
+      "end": 6.34,
+      "speaker": "Ryan",
+      "en": "Hey yo, check out this ad I saw posted at the airport.",
+      "zh": "嘿，看看我在机场看到的这张广告。"
+    },
+    {
+      "id": "s02",
+      "start": 6.34,
+      "end": 9.2,
+      "speaker": "Ryan",
+      "en": "We could go on a working holiday for up to a year!",
+      "zh": "我们可以去打工度假，最长能待一年！"
+    },
+    {
+      "id": "s03",
+      "start": 9.2,
+      "end": 13.48,
+      "speaker": "Anna",
+      "en": "Don't you need a work visa or study permit to go somewhere for that long?",
+      "zh": "在一个地方待那么久，不是得有工作签证或学习许可吗？"
+    },
+    {
+      "id": "s04",
+      "start": 13.48,
+      "end": 20.34,
+      "speaker": "Ryan",
+      "en": "Nah, because it says you have to apply for a working holiday visa, which lets you work part-time and travel while you work.",
+      "zh": "不用办那两种。广告说要申请打工度假签证，拿着它可以一边做兼职一边旅行。"
+    },
+    {
+      "id": "s05",
+      "start": 20.34,
+      "end": 25.33,
+      "speaker": "Anna",
+      "en": "How do you know it's legit and not another scam ad like we saw before?",
+      "zh": "你怎么知道它靠谱？会不会又是我们之前看到的那种诈骗广告？"
+    },
+    {
+      "id": "s06",
+      "start": 25.33,
+      "end": 29.37,
+      "speaker": "Ryan",
+      "en": "Well, this one says that there are requirements and you have to be approved.",
+      "zh": "这张广告写明了申请条件，而且必须通过审核。"
+    },
+    {
+      "id": "s07",
+      "start": 29.37,
+      "end": 34.15,
+      "speaker": "Ryan",
+      "en": "If it was a scam, they would just try to get everyone to fall for it with no barriers.",
+      "zh": "如果是骗局，他们会设法让所有人都上当，不需要设门槛。"
+    },
+    {
+      "id": "s08",
+      "start": 34.15,
+      "end": 36.73,
+      "speaker": "Anna",
+      "en": "Yeah, I guess that makes sense.",
+      "zh": "嗯，听起来有道理。"
+    },
+    {
+      "id": "s09",
+      "start": 36.73,
+      "end": 40.81,
+      "speaker": "Anna",
+      "en": "And it also has a real phone number and a professional-sounding email address.",
+      "zh": "上面还有真实的电话号码，邮箱地址看起来也挺正规。"
+    },
+    {
+      "id": "s10",
+      "start": 40.81,
+      "end": 43.61,
+      "speaker": "Ryan",
+      "en": "Yeah, and you also have to pay by credit card.",
+      "zh": "对，而且还得用信用卡付款。"
+    },
+    {
+      "id": "s11",
+      "start": 43.61,
+      "end": 47.36,
+      "speaker": "Ryan",
+      "en": "But in case anything goes wrong, they'll refund the money back to your card.",
+      "zh": "不过万一出了问题，他们会把钱退回到你的卡里。"
+    },
+    {
+      "id": "s12",
+      "start": 47.36,
+      "end": 49.16,
+      "speaker": "Anna",
+      "en": "Wicked deal!",
+      "zh": "这条件真不错！"
+    },
+    {
+      "id": "s13",
+      "start": 49.16,
+      "end": 51.81,
+      "speaker": "Anna",
+      "en": "How much does it cost to put on my card, though?",
+      "zh": "不过我得往卡上刷多少钱啊？"
+    },
+    {
+      "id": "s14",
+      "start": 51.81,
+      "end": 53.84,
+      "speaker": "Anna",
+      "en": "My limit is pretty small.",
+      "zh": "我的信用额度可不高。"
+    },
+    {
+      "id": "s15",
+      "start": 53.84,
+      "end": 61.36,
+      "speaker": "Ryan",
+      "en": "Well, it says the price depends on the length of your trip and where you fly from, but maybe in the ballpark of fifteen to twenty-five grand.",
+      "zh": "它说价格取决于旅行时长和出发地，不过大概在一万五到两万五之间。"
+    },
+    {
+      "id": "s16",
+      "start": 61.36,
+      "end": 63.83,
+      "speaker": "Anna",
+      "en": "Wow, that's a little steep for me.",
+      "zh": "哇，对我来说有点贵了。"
+    },
+    {
+      "id": "s17",
+      "start": 63.83,
+      "end": 66.99,
+      "speaker": "Anna",
+      "en": "I guess I better buckle down and save for next year.",
+      "zh": "看来我得认真攒钱，为明年做准备了。"
+    },
+    {
+      "id": "s18",
+      "start": 66.99,
+      "end": 69.22,
+      "speaker": "Ryan",
+      "en": "I'm so stoked to travel with you.",
+      "zh": "能和你一起去旅行，我太兴奋了。"
+    },
+    {
+      "id": "s19",
+      "start": 69.22,
+      "end": 70.03,
+      "speaker": "Ryan",
+      "en": "Let's go!",
+      "zh": "走吧！"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "originalNumber": 1,
+      "prompt": "When someone says, \"I fell for (it),\" what are they most likely describing?",
+      "options": [
+        "They physically tripped",
+        "They achieved success",
+        "They got a great deal",
+        "They believed a lie or a trick"
+      ],
+      "answer": 3,
+      "evidence": [
+        "s07"
+      ],
+      "explanation": "Ryan 假设如果这是骗局，骗子会希望每个人都 fall for it。it 指前面的 scam，因此是相信了骗局、上了当。",
+      "optionNotes": [
+        "短语 fall for 并非指身体跌倒。",
+        "此处没有取得成就的含义。",
+        "Ryan 描述的是骗子招揽受害者的目的。",
+        "相信了谎言或把戏，与 scam 直接对应。"
+      ]
+    },
+    {
+      "id": "q2",
+      "originalNumber": 2,
+      "prompt": "What does the slang \"in the ballpark\" mean?",
+      "options": [
+        "To be close to the correct amount or value",
+        "To be completely wrong",
+        "To be extremely precise",
+        "To be outside"
+      ],
+      "answer": 0,
+      "evidence": [
+        "s15"
+      ],
+      "explanation": "价格取决于旅行时长与出发地，Ryan 用 maybe 加上一万五到两万五的区间，可知他只在给大致估价。",
+      "optionNotes": [
+        "接近真实数值的估计，正是 ballpark 的意思。",
+        "给近似值和说错了是两回事。",
+        "一个价格区间不可能是精确报价。",
+        "这里谈价格，与身在室外无关。"
+      ]
+    },
+    {
+      "id": "q3",
+      "originalNumber": 3,
+      "prompt": "If your friend says \"that's a little steep\" about a dinner bill, what do they mean?",
+      "options": [
+        "The bill is very cheap",
+        "The bill is irrelevant",
+        "The bill is average",
+        "The bill is higher than expected"
+      ],
+      "answer": 3,
+      "evidence": [
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "explanation": "Anna 听到估价后说有点 steep，随后表示还得攒钱。用在晚餐账单上，同样表示比预计要贵。",
+      "optionNotes": [
+        "觉得便宜就不需要靠攒钱应对了。",
+        "她在直接评价价格。",
+        "average 是一般的，没表达超出预算。",
+        "对开销说 steep 往往就是嫌报价高。"
+      ]
+    },
+    {
+      "id": "q4",
+      "originalNumber": 4,
+      "prompt": "When someone says they need to \"buckle down,\" what are they most likely planning to do?",
+      "options": [
+        "Take a break from work",
+        "Begin to focus and work diligently",
+        "Cancel their plans to go sit in their car and think",
+        "Go on a vacation"
+      ],
+      "answer": 1,
+      "evidence": [
+        "s17"
+      ],
+      "explanation": "紧跟在 buckle down 后面的是 save for next year。Anna 决定认真攒钱，这个具体行动解释了短语。",
+      "optionNotes": [
+        "她打算开始努力攒钱，没有说要休息。",
+        "focus and work diligently 对应认真投入。",
+        "buckle 在这个短语中和汽车安全带无关。",
+        "旅行是未来目标，现在的动作是认真储蓄。"
+      ]
+    },
+    {
+      "id": "q5",
+      "originalNumber": 5,
+      "prompt": "What does the slang \"I am so stoked\" mean?",
+      "options": [
+        "I am very tired",
+        "I am feeling confused",
+        "I am extremely excited or enthusiastic",
+        "I am feeling disappointed"
+      ],
+      "answer": 2,
+      "evidence": [
+        "s18",
+        "s19"
+      ],
+      "explanation": "结尾 Ryan 一想到和朋友旅行就喊 Let's go，这份期待正是 stoked 的语气。",
+      "optionNotes": [
+        "他的语气很有劲，并非疲惫。",
+        "没有困惑或犹豫。",
+        "excited 和 enthusiastic 都能表达他的兴奋。",
+        "说要一起出发与失望的语气相反。"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "term": "working holiday",
+      "meaning": "打工度假；边旅行边做短期工作"
+    },
+    {
+      "term": "fall for it",
+      "meaning": "信以为真；上当"
+    },
+    {
+      "term": "in the ballpark of",
+      "meaning": "大约在……的范围内"
+    },
+    {
+      "term": "a little steep",
+      "meaning": "（价格）有点高"
+    },
+    {
+      "term": "buckle down",
+      "meaning": "下定决心，开始认真做事"
+    },
+    {
+      "term": "stoked",
+      "meaning": "（口语）非常兴奋，满怀期待"
+    },
+    {
+      "term": "grand",
+      "meaning": "（口语）一千元，如 fifteen grand 表示一万五千元"
+    }
+  ],
+"wordTimings":{"s01":[0,66,66,126,126,154,154,168,168,186,186,210,210,220,220,234,234,270,270,284,284,292,292,322],"s02":[0,44,44,58,58,70,70,80,80,90,90,110,110,148,148,180,180,196,196,210,210,222,222,250],"s03":[0,82,82,92,92,114,114,126,126,154,154,184,184,206,206,234,234,264,264,278,278,292,292,324,324,340,340,358,358,426],"s04":[0,92,92,110,110,124,124,140,140,152,152,170,170,182,182,216,216,240,240,258,258,274,274,308,308,344,344,408,408,424,424,436,436,454,454,506,506,552,552,586,586,606,606,618,618,658],"s05":[0,84,84,98,98,112,112,130,130,154,154,188,188,218,218,250,250,282,282,330,330,368,368,390,390,406,406,430,430,458],"s06":[0,98,98,108,108,122,122,154,154,172,172,186,186,200,200,254,254,292,292,302,302,318,318,330,330,342,342,404],"s07":[0,58,58,66,66,78,78,90,90,154,154,164,164,174,174,188,188,204,204,214,214,224,224,262,262,278,278,296,296,316,316,334,334,376,376,398,398,474],"s08":[0,126,126,136,136,158,158,172,172,198,198,230],"s09":[0,46,46,60,60,86,86,110,110,122,122,142,142,172,172,198,198,220,220,228,228,308,308,334,334,374],"s10":[0,94,94,102,102,114,114,142,142,166,166,178,178,194,194,214,214,240,240,280],"s11":[0,44,44,58,58,74,74,110,110,136,136,198,198,210,210,242,242,256,256,276,276,300,300,314,314,324,324,350],"s12":[0,90,90,180],"s13":[0,48,48,68,68,80,80,94,94,126,126,142,142,158,158,170,170,190,190,230,230,264],"s14":[0,50,50,88,88,122,122,144,144,180],"s15":[0,76,76,78,78,100,100,116,116,144,144,186,186,208,208,218,218,240,240,254,254,266,266,296,296,328,328,344,344,356,356,378,378,426,426,462,462,480,480,492,492,502,502,560,560,592,592,626,626,652,652,700,700,750],"s16":[0,94,94,124,124,134,134,150,150,192,192,214,214,234],"s17":[0,50,50,70,70,80,80,98,98,130,130,164,164,186,186,216,216,232,232,256,256,308],"s18":[0,72,72,92,92,132,132,148,148,172,172,194,194,223],"s19":[0,36,36,76]}
+}

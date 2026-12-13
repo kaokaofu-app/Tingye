@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf4ec">
+  <title>手机连接 · 听页</title>
+  <style>
+    :root{color-scheme:light;--page:#f4f1eb;--ink:#2e2b27;--muted:#69635d;--rule:#d9d4cb;--accent:#2e2b27;--on-accent:#f4f1eb}
+    :root[data-theme=dark]{color-scheme:dark;--page:#1c1a17;--ink:#ede8df;--muted:#b6afa6;--rule:#45403a;--accent:#ede8df;--on-accent:#1c1a17}
+    *{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--page);color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+    main{width:min(100%,30rem);padding:24px 0}
+    header{color:var(--muted);font-weight:600}h1{font:680 2.25rem/1.22 -apple-system,"Segoe UI","PingFang SC",system-ui,sans-serif;margin:.6em 0 .45em}
+    p{margin:0 0 1.5em;color:var(--muted)}button{min-height:44px;padding:10px 23px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:inherit;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    /* 首次配对时只能读取这张页面，内联同一套纸色、字阶和触控尺寸。 */
+    header{font-size:.875rem;letter-spacing:.035em}
+    h1{letter-spacing:-.045em;font-size:clamp(1.8rem,6vw,2.55rem)}
+    p{max-width:32em}button:active{transform:translateY(1px)}
+    @media(prefers-reduced-motion:no-preference){main{animation:pair-enter .3s cubic-bezier(.2,.68,.27,1) both}@keyframes pair-enter{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}}
+    @media(prefers-reduced-motion:reduce){button:active{transform:none}}
+    :root[data-look=workspace]{--page:#fbf4ec;--ink:#1e1c19;--muted:#655f58;--rule:#ded4c9;--accent:#2e5ad8;--on-accent:#fff}
+    :root[data-look=workspace][data-theme=dark]{--page:#1a1815;--ink:#f3ede4;--muted:#b5ada3;--rule:#49433b;--accent:#90acff;--on-accent:#121c38}
+    [data-look=workspace] h1{font:600 clamp(26px,6vw,34px)/1.3 system-ui,"Microsoft YaHei UI",sans-serif}
+    .choices{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+    .choices label{font-size:13px;color:var(--muted)}
+    .choices select{min-height:44px;padding:0 4px;border:0;cursor:pointer;color:var(--ink);background:var(--page);font:inherit}
+  </style>
+  <script src="/pair/bootstrap.js" defer></script>
+</head>
+<body><main>
+  <header>听页 · 手机连接</header>
+  <h1>在这台手机上练习</h1>
+  <p id="message" role="status">确认手机与电脑连接同一局域网。连接后可以在当前浏览器做整套题，回听原文。</p>
+  <button id="connect" type="button" hidden>连接这台手机</button>
+  <div class="choices"><label>风格 <select id="pair-look" aria-label="界面风格"><option value="workspace">原生玻璃</option><option value="warm">燕麦阅读</option></select></label><label>外观 <select id="pair-mode" aria-label="选择外观"><option value="light">日间</option><option value="dark">夜间</option><option value="system">跟随系统</option></select></label></div>
+  <noscript>请打开浏览器的 JavaScript，以完成与电脑的配对。</noscript>
+</main></body>
+</html>

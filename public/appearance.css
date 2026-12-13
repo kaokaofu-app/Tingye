@@ -1,0 +1,162 @@
+/* 两套风格共用控件与路由，切换外观无需重新载入试卷或播放器。 */
+#mobile-menu{display:none}
+#mobile-navigation{position:fixed;inset:0 auto 0 0;margin:0;max-height:none;height:100dvh;width:min(288px,84vw);max-width:none;padding:16px 10px;border:0;border-radius:0;background:var(--rail-surface);color:var(--text)}
+#mobile-navigation::backdrop{background:rgb(0 0 0 / .36)}
+.drawer-heading{display:flex;align-items:center;justify-content:space-between;margin:0 4px 16px 12px}
+.drawer-heading strong{font-size:19px}
+#mobile-navigation nav{display:grid;gap:2px}
+#mobile-navigation .nav-item{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:10px;color:var(--text);text-decoration:none}
+#mobile-navigation .nav-item.active{background:var(--nav-current)}
+#mobile-navigation .nav-count{margin-left:auto}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root{--focus-ring:#855642}
+:root[data-look=workspace]{--focus-ring:#45766b}
+:root[data-theme=dark]{--focus-ring:#dbab92}
+:root[data-theme=dark][data-look=workspace]{--focus-ring:#93c3b3}
+/* 鼠标和触屏使用底色反馈。键盘焦点与高对比度模式保留清晰边线。 */
+@media(forced-colors:none){
+  :root[data-input=pointer] :is(:focus,:focus-within,.exam-option input:focus + .exam-opt-body){outline:none!important}
+}
+.look-control{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;color:inherit;font:500 13px/1.4 system-ui,"Microsoft YaHei UI",sans-serif}
+.look-control>span{color:var(--nb-sub)}
+.look-control select{cursor:pointer;min-height:44px;max-width:100%;padding:0 5px;background:transparent;border:0;color:inherit;font:inherit}
+.look-control select option{background:var(--surface,var(--card));color:var(--text,var(--foreground))}
+.mast .look-control{grid-column:1/-1;grid-row:3;padding-inline:12px;border-radius:9px}
+.look-control:focus-within{outline:2px solid currentColor;outline-offset:1px}
+.archive-search{display:flex;align-items:center;gap:10px;min-width:0;padding:0 13px;background:var(--surface);border:1px solid var(--hairline);border-radius:10px;color:var(--secondary)}
+.paper-library .archive-search input{width:100%;min-width:0;min-height:44px;color:var(--text);font:inherit;font-size:15px;background:transparent;border:0;padding:0;outline:0}
+.archive-search:focus-within{outline:2px solid var(--action);outline-offset:2px}
+.archive-home{--folio:#855239;--folio-ink:#fff8ed;--folio-wash:#f0e9dd;--folio-border:#d8c7af}
+:root[data-theme=dark] .archive-home{--folio:#6e4b36;--folio-ink:#fff2df;--folio-wash:#343029;--folio-border:#615241}
+.archive-home .paper-library-head{padding:0 0 20px}
+.archive-home .paper-intro{margin-bottom:16px}
+.archive-home .archive-lead p{margin:4px 0 0;color:var(--secondary);font-size:14px;font-variant-numeric:tabular-nums}
+.archive-range-divider{padding:0 5px;color:var(--secondary)}
+.resume-paper{display:flex;align-items:center;gap:18px;min-width:0;padding:14px 4px;border-block:1px solid var(--hairline);color:var(--text);text-decoration:none}
+.resume-paper:hover .resume-action,.resume-paper:focus-visible .resume-action{text-decoration:underline;text-underline-offset:4px}
+.paper-cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;flex:none;width:53px;height:70px;padding:7px 7px 6px 11px;border-radius:2px 4px 4px 2px;background:var(--folio);color:var(--folio-ink);box-shadow:2px 2px 0 var(--surface),3px 3px 0 var(--folio-border);transform:rotate(-4deg)}
+.paper-cover::before{content:"";position:absolute;inset:0 auto 0 5px;border-left:1px solid currentColor;opacity:.3}
+.paper-cover span{font:600 10px/1.2 var(--body-font);letter-spacing:.08em}
+.paper-cover b{font:400 33px/.95 Georgia,serif}
+.resume-copy{display:grid;gap:4px;min-width:0}
+.resume-copy small{color:var(--secondary);font-size:13px}
+.resume-copy strong{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font:580 clamp(17px,2vw,23px)/1.45 var(--serif);color:var(--text)}
+.resume-copy strong span{white-space:nowrap}
+.resume-copy strong span+span{font:500 15px/1.5 var(--body-font);color:var(--secondary)}
+.resume-action{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;margin-inline-start:auto;padding:0 4px;color:var(--action);font:550 14px/1.4 var(--body-font)}
+.archive-home .archive-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 14px;border-bottom:1px solid var(--hairline)}
+.archive-tools .archive-search{flex:1;max-width:430px}
+.archive-home .paper-count{display:block;margin:8px 0;color:var(--secondary);font-size:13px}
+.archive-home .paper-count:empty{margin:0}
+.catalog-year{display:grid;grid-template-columns:clamp(76px,9vw,128px) minmax(0,1fr);align-items:start;gap:16px;padding-block:14px;border-bottom:1px solid var(--hairline)}
+.catalog-year>h2{margin:5px 0 0;color:var(--text);font:550 24px/1.5 var(--serif);font-variant-numeric:tabular-nums}
+.catalog-year>h2 small{margin-inline-start:5px;color:var(--secondary);font:13px var(--body-font)}
+.archive-home .catalog-year .issue{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:10px;padding:5px 0;border:0}
+.archive-home .catalog-year .issue+.issue{border-top:1px solid var(--hairline);margin-top:4px;padding-top:9px}
+.archive-home .issue h3{margin:0;font:540 16px/1.5 var(--body-font);color:var(--text)}
+.year-periods{min-width:0}
+@media(max-width:760px){
+  .archive-home .resume-paper{gap:12px;padding:10px 2px}
+  .paper-cover{width:40px;height:54px;padding:5px 6px 5px 9px}
+  .paper-cover b{font-size:25px}
+  .resume-copy strong{font-size:16px}.resume-copy small{font-size:12px}
+  .resume-action{padding:0 8px;font-size:13px;gap:3px;background:transparent;color:var(--text)}
+  .archive-home .archive-tools{flex-wrap:wrap;gap:6px 12px}
+  .archive-tools .archive-search{flex-basis:100%;max-width:none}
+  .catalog-year{display:block;padding-block:12px}
+  .catalog-year>h2{font-size:20px;margin:0 0 6px}
+  .archive-home .catalog-year .issue{grid-template-columns:48px minmax(0,1fr);align-items:start}
+  .archive-home .issue h3{line-height:44px}
+}
+@media(max-width:350px){.resume-paper{flex-wrap:wrap}.resume-action{padding:0}.archive-home .paper-series a{padding-inline:7px}}
+.no-papers{padding:24px 0;color:var(--secondary)}
+.exam-header .look-control{margin-inline-start:auto;padding:0 6px}
+.exam-header .look-control select{position:static;width:auto;opacity:1;inset:auto}
+@media(min-width:1080px){
+  :root[data-rail=compact] .mast .look-control{display:grid;position:relative;padding:0;place-items:center;width:44px}
+  :root[data-rail=compact] .mast .look-control select{position:absolute;inset:0;opacity:0;width:100%}
+}
+@media(max-width:1079px){
+  /* 中小屏用同一个抽屉，新增入口后也能留出顶栏工具的空间。 */
+  .mast #nav{display:none}
+  #mobile-menu{display:inline-grid;place-items:center;background:transparent;color:var(--text);min-width:44px}
+  .mast .mast-inner{justify-content:space-between}
+  .mast .look-control{padding-inline:2px}
+  .mast .look-control>span{display:none}
+}
+@media(min-width:761px) and (max-width:979px){
+  /* 平板给顶栏工具保留短标签，学习入口通过抽屉打开。 */
+  .mast .look-control{position:relative;width:44px;padding:0}
+  .mast .look-control>span{display:inline}
+  .mast .look-control select{position:absolute;inset:0;width:100%;opacity:0}
+  .mast #appearance-name{display:none}
+  .mast .appearance-picker{width:44px;padding:0}
+  .mast .settings-btn{width:44px;justify-content:center;gap:0;padding:0;font-size:0}
+}
+@media(max-width:500px){
+  .mast .top-actions{gap:0}
+  .mast .look-control{position:relative;padding:0 6px}
+  .mast .look-control>span{display:inline}
+  .mast .look-control select{position:absolute;inset:0;opacity:0;width:100%}
+}
+/* 整卷作答有独立入口，把原有试卷组件的颜色对应到同一套明暗色。 */
+.paper-runner{
+  --background:#faf9f5;--foreground:#292722;--card:#fffefa;--border:#d8d4c9;--muted:#65625a;
+  --primary:#97533d;--primary-hover:#794530;--primary-strong:#85442e;--primary-foreground:white;
+  --primary-soft:#f4e7dc;--accent:var(--primary);--success:#397049;--danger:#a24434;--surface:var(--card);
+  --gradient-primary:var(--primary);--gradient-primary-soft:var(--primary-soft);--gradient-text:var(--foreground);
+  font-family:Inter,"Segoe UI","Microsoft YaHei UI",sans-serif;background:var(--background);color:var(--foreground)
+}
+.dark .paper-runner{--background:#25241f;--foreground:#eeeae1;--card:#302f29;--border:#545047;--muted:#c0b9ad;--primary:#edac8e;--primary-foreground:#29241f;--primary-strong:#efb699;--primary-soft:#43362e;--success:#a8cd98;--danger:#f4a68d}
+.paper-runner .answer-sheet{--muted:inherit;--primary-strong:inherit}
+.paper-runner .bg-white,.dark .paper-runner [class~="dark:bg-[#211c14]"]{background-color:var(--card)}
+.paper-runner :is([class~="bg-[#fffdf5]"],[class~="bg-[#fffaf0]"]),.dark .paper-runner :is([class~="dark:bg-[#191510]"],[class~="dark:bg-[#191510]/85"],[class~="dark:bg-[#241d13]"]){background-color:var(--background)}
+.paper-runner :is([class~="bg-[#fff1d6]"],[class~="bg-[#fff6e3]"]),.dark .paper-runner :is([class~="dark:bg-[#3a3122]"],[class~="dark:bg-[#3a2a10]/50"],[class~="dark:bg-[#2a2318]"]){background-color:var(--primary-soft)}
+.paper-runner [class~="text-[#e08a00]"],.paper-runner [class~="hover:text-[#e08a00]"]:hover{color:var(--primary-strong)}
+.paper-runner [class~="ring-[#ffcd68]"]{--tw-ring-color:var(--primary)}
+.paper-runner [class~="hover:bg-[#fffaf0]"]:hover,.dark .paper-runner [class~="dark:hover:bg-[#2b2418]"]:hover{background:var(--primary-soft)}
+.paper-runner .exam-header{color:var(--foreground);background:var(--card)}
+.paper-runner .exam-header>a{font-weight:650}
+.paper-runner .exam-header img{width:28px;height:28px}
+[data-look=warm] .paper-runner :is(h1,h2,h3),[data-look=warm] .paper-runner [id^="q"]>div:first-child p{
+  font-family:Georgia,"Noto Serif SC","Songti SC","SimSun",serif;line-height:1.58
+}
+[data-look=warm] .paper-runner .rounded-2xl{border-radius:17px}
+.paper-runner .question-heading{display:grid;gap:5px;align-self:center;min-width:0}
+.paper-runner .question-heading strong{font:600 15px/1.5 var(--body-font,system-ui);font-variant-numeric:tabular-nums}
+.paper-runner .question-heading p{font-size:16px;line-height:1.6}
+.paper-runner .paper-question>div:first-child{align-items:center;margin-block-end:6px}
+.paper-runner .paper-question button[title]{min-width:44px;min-height:44px;display:grid;place-content:center}
+.paper-runner .paper-question button[aria-pressed]{align-items:baseline;font-size:15px;line-height:1.56;min-height:44px}
+.paper-runner .paper-question button[aria-pressed=false]:not([data-result]),.paper-runner .paper-question button[data-result=other]{background:transparent;border-color:transparent}
+.paper-runner .paper-question button[aria-pressed=false]:not([data-result]):hover{background:var(--primary-soft)}
+.paper-runner .paper-question button[aria-pressed]>span:first-child{width:26px;height:26px;background:var(--background);border:1px solid var(--border);font:550 12px/1 var(--body-font,system-ui);color:var(--muted)}
+.paper-runner .paper-question button[aria-pressed=true]:not([data-result])>span:first-child{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.paper-runner .paper-question button[data-result=correct]>span:first-child{background:var(--success);color:var(--background);border-color:var(--success)}
+.paper-runner .paper-question button[data-result=wrong]>span:first-child{background:var(--danger);color:var(--background);border-color:var(--danger)}
+.paper-runner .paper-recording{display:flex;align-items:center;gap:12px;padding:6px 0}
+.paper-recording>span{flex:none;font-size:14px;font-weight:550}
+.paper-recording audio{min-width:0;flex:1;height:42px}
+.studio .sentence .stamp,.studio .evidence-time{font-variant-numeric:tabular-nums}
+@media(max-width:400px){.paper-recording>span{font-size:12px}}
+@media(max-width:760px){
+  /* 两套风格的精听页都把站点导航放回页首，底边只有学习操作。 */
+  body[data-route=studio] .mast .brand img,body[data-route=studio] .mast .wordmark small{display:none}
+  body[data-route=studio] .mast-brand-row{gap:2px}
+  .studio-dock-inner{padding-inline:12px}
+}
+@media(max-width:420px){
+  /* 窄屏把宽度留给导航与工具的触控区，图标仍沿用原控件的名称。 */
+  .mast .mast-inner{justify-content:space-between;gap:4px}
+  .mast .top-actions{gap:0;margin:0}
+  .mast :is(#appearance-name,.wordmark small){display:none}
+  .mast .appearance-picker,.mast .settings-btn{width:44px;min-height:44px;justify-content:center;padding:0;gap:0}
+  .mast .settings-btn{font-size:0}
+}
+.study-room-review{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.study-room-review:hover{text-decoration:underline;text-underline-offset:3px}
+body:is(.exam-in-progress,[data-paper-phase=answering]) :is(#nav,#mobile-navigation) .study-room-nav{display:none}
+@media(max-width:760px){
+  .mast #nav:has(.study-room-nav){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+}

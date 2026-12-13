@@ -1,0 +1,352 @@
+/* 同一份样式服务主站和独立答卷。只映射表现变量，媒体、计时和答题仍由原组件负责。 */
+:root[data-look] {
+  --page: var(--nb-paper);
+  --surface: var(--nb-card);
+  --panel: var(--nb-well);
+  --text: var(--nb-ink);
+  --secondary: var(--nb-sub);
+  --hairline: var(--nb-rule);
+  --action: var(--nb-link);
+  --action-hover: color-mix(in srgb, var(--nb-link) 84%, var(--nb-ink));
+  --accent: var(--nb-mark);
+  --spoken: var(--nb-link);
+  --action-ink: var(--nb-on-action);
+  --button-ink: var(--nb-action);
+  --on-button: var(--nb-on-action);
+  --rail-surface: color-mix(in srgb, var(--nb-card) 58%, var(--nb-paper));
+  --nav-current: var(--nb-well);
+  --focus-ring: var(--nb-focus);
+  --tint: var(--nb-tint);
+  --good: var(--nb-good);
+  --good-bg: var(--nb-good-bg);
+  --error-ink: var(--nb-bad);
+  --body-font: var(--nb-font);
+  --serif: var(--nb-font);
+  --radius: var(--nb-radius);
+  --shadow: none;
+}
+:root[data-look] body {font-family:var(--nb-font);color:var(--nb-ink);background:var(--nb-paper)}
+/* 读取试卷和渲染练习之间也延续正文的起线；状态文本使用原生读屏提示。 */
+:is(.paper-runner main,#other-view)>p[role=status]:only-child {
+  display:flex;align-items:center;gap:10px;max-width:60rem;margin:0 auto;padding:24px 18px;
+  font:500 14px/1.6 var(--nb-font);color:var(--nb-sub);
+}
+:is(.paper-runner main,#other-view)>p[role=status]:only-child::before {
+  content:"";flex:none;width:15px;height:15px;box-sizing:border-box;border:2px solid var(--nb-rule);
+  border-inline-start-color:var(--nb-link);border-radius:50%;
+}
+@media(prefers-reduced-motion:no-preference) {
+  :is(.paper-runner main,#other-view)>p[role=status]:only-child::before {animation:nb-loading .85s linear infinite}
+  @keyframes nb-loading {to {transform:rotate(1turn)}}
+}
+::selection {background:var(--nb-tint);color:var(--nb-ink)}
+button, a, select, input, textarea {accent-color:var(--nb-mark)}
+.shell :is(.primary,.exam-start,.exam-submit), #dialog .primary {
+  border:0;border-radius:999px;background:var(--nb-action);color:var(--nb-on-action);
+  box-shadow:none;font-weight:620;min-height:44px;
+}
+.shell :is(.primary,.exam-start,.exam-submit):enabled:hover, #dialog .primary:enabled:hover {
+  background:color-mix(in srgb,var(--nb-action) 87%,var(--nb-ink));color:var(--nb-on-action);
+}
+.shell :is(.outline,.soft-button), #dialog .outline {
+  color:var(--nb-link);background:var(--nb-card);border:1px solid var(--nb-rule);border-radius:12px;box-shadow:none;
+}
+.mast .wordmark {font:700 22px/1.15 var(--nb-font);letter-spacing:-.045em}
+.mast #nav .nav-item, #mobile-navigation .nav-item {gap:12px;font:500 15px/1.4 var(--nb-font);color:var(--nb-prose)}
+.mast #nav .nav-item.active, #mobile-navigation .nav-item.active {background:var(--nav-current);font-weight:650;color:var(--nb-ink)}
+:is(.mast,#mobile-navigation) .nav-item.active>svg {color:var(--nb-mark)}
+.mast .top-actions, .mast .look-control {color:var(--nb-sub)}
+:is(.mast,#mobile-navigation) .nav-count {color:var(--nb-sub);font-variant-numeric:tabular-nums}
+.mast .mast-inner, #mobile-navigation {background:var(--rail-surface)}
+.mast .mast-brand-row {min-height:44px}
+
+/* 真题目录借用参考中的“分组标题、数量、横线”。每个年份是一组，套卷保留整行的触摸空间。 */
+.paper-library.archive-home {width:100%;max-width:1040px;container:archive / inline-size}
+.archive-home .paper-library-head {display:block;padding:4px 0 24px}
+.archive-home .paper-intro {display:block;margin:0 0 22px}
+.archive-home .paper-intro h1, #page-title .title-row h1, .exam-desk .exam-display-title {
+  margin:0;font:720 clamp(31px,3.4vw,49px)/1.15 var(--nb-font);letter-spacing:-.045em;color:var(--nb-ink);
+}
+.archive-home .archive-lead p {display:flex;align-items:center;flex-wrap:wrap;gap:10px;font:500 14px/1.5 var(--nb-font);margin-top:10px;color:var(--nb-sub);font-variant-numeric:tabular-nums}
+.archive-total,.catalog-year>h2 .year-total {
+  display:inline-flex;align-items:center;width:max-content;padding:3px 10px;border-radius:999px;
+  background:var(--nb-well);color:var(--nb-sub);font:600 12px/1.4 var(--nb-font);letter-spacing:0;
+}
+.archive-home .resume-paper {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;padding:18px 22px;
+  border:0;border-radius:var(--nb-radius);background:var(--nb-card);
+}
+.archive-home .paper-cover {
+  width:51px;height:65px;transform:none;box-shadow:none;background:var(--nb-link);color:var(--nb-paper);
+  border-radius:3px 7px 7px 3px;padding:7px 8px 7px 12px;
+}
+.archive-home .paper-cover b {font:650 33px/1 var(--nb-font);letter-spacing:-.065em}
+.archive-home .resume-copy {gap:5px}
+.archive-home .resume-copy strong {font:660 clamp(18px,2vw,25px)/1.3 var(--nb-font);letter-spacing:-.03em}
+.archive-home .resume-copy strong span+span {font:480 14px/1.45 var(--nb-font);color:var(--nb-sub)}
+.archive-home .resume-action {padding:0 17px;background:var(--nb-action);color:var(--nb-on-action);border-radius:999px;font-weight:600;white-space:nowrap}
+.archive-home .resume-paper:hover .resume-action {text-decoration:none;background:color-mix(in srgb,var(--nb-action) 87%,var(--nb-ink))}
+.archive-home .archive-tools {padding-bottom:0;border:0;gap:12px}
+.archive-home .archive-search {max-width:28rem;background:var(--nb-card);border:1px solid transparent;border-radius:11px}
+.archive-home .paper-filter select {background:var(--nb-paper);border:1px solid var(--nb-rule);border-radius:10px;color:var(--nb-ink)}
+.archive-home .catalog-results {display:grid;align-items:start;gap:24px;min-width:0;margin-top:25px;background:transparent}
+.archive-home .catalog-year {display:block;margin:0;padding:0;border:0;min-width:0}
+.archive-home .catalog-year>h2 {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:0 1px 8px;border-bottom:1px solid var(--nb-rule);font:700 24px/1.25 var(--nb-font);letter-spacing:-.04em}
+.archive-home .catalog-year>h2 small {color:var(--nb-sub);font:500 13px/1.2 var(--nb-font);margin-inline-start:5px}
+.archive-home .year-periods {padding:2px 15px;background:var(--nb-card);border-radius:var(--nb-radius)}
+.archive-home .catalog-year .issue, .archive-home .catalog-year .issue+.issue {display:grid;grid-template-columns:47px minmax(0,1fr);align-items:start;gap:8px;padding:7px 0;margin:0;border:0}
+.archive-home .catalog-year .issue+.issue {border-top:1px solid var(--nb-rule)}
+.archive-home .issue h3 {line-height:44px;color:var(--nb-ink);font-size:14px;white-space:nowrap}
+.archive-home .issue>div {display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-width:0}
+.archive-home .issue .paper-series {display:grid;grid-template-columns:34px repeat(3,minmax(0,1fr));align-items:center;gap:2px;min-width:0}
+.archive-home .paper-series strong {font:500 13px/1.35 var(--nb-font);color:var(--nb-sub)}
+.archive-home .paper-series a {
+  display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:0 3px;
+  border:0;border-radius:8px;color:var(--nb-link);background:transparent;font:550 14px/1.4 var(--nb-font);white-space:nowrap;
+}
+.archive-home .paper-series a:hover, .archive-home .paper-series a:focus-visible {background:var(--nb-well);color:var(--nb-link)}
+@container archive (min-width: 720px) {
+  .archive-home .catalog-results {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,3cqi,38px)}
+  .archive-home .paper-library-head {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:26px;padding:4px 0 32px}
+  .archive-home .paper-intro {margin:0}
+}
+
+/* 题库、错题和词本使用同一条内容起线。正文归正文，工具留在末列。 */
+#page-title .title-row {align-items:center;margin:0 0 20px;padding:0 0 14px;border-bottom:1px solid var(--nb-rule)}
+#page-title .title-row p {color:var(--nb-sub);font-size:15px}
+:is(.paper-intro,.title-row,.empty) :is(.hand-pair,.study-sketch) {display:none}
+#other-view .empty:has(.study-sketch) {display:flex;flex-direction:column;align-items:flex-start}
+.shelf-heading,.exam-desk .exam-index-head {border-bottom:1px solid var(--nb-rule);padding-bottom:9px}
+.library-tools .search-box {background:var(--nb-card);border:0;border-radius:11px}
+.shell :is(.filter.active,.chip.active), .result-filters button[aria-pressed=true] {background:var(--nb-action);color:var(--nb-on-action);border-color:transparent}
+:is(.library-grid,.book-list,.wordbook-list,.shelf-rows) {box-shadow:none}
+.library-grid .lesson-card,.book-list .book-row,.shelf-rows .shelf-item {
+  background:var(--nb-card);border:0;border-radius:var(--nb-radius);box-shadow:none;padding:15px 19px;
+}
+.library-grid .lesson-card .bank-action,.book-list .word-actions .quiet,.shelf-rows .shelf-play {color:var(--nb-link)}
+.library-grid .lesson-name h2,.book-list .book-row h3 {font:620 clamp(17px,1.45vw,21px)/1.45 var(--nb-font)}
+.wordbook-list {background:var(--nb-card);border:0;border-radius:var(--nb-radius);padding:0 18px}
+.wordbook-list .vocab-row {background:transparent;margin:0;border-bottom:1px solid var(--nb-rule)}
+.wordbook-list .vocab-row:last-child {border-bottom:0}
+.wordbook-list .wordbook-copy strong {color:var(--nb-ink);font:650 20px/1.3 var(--nb-font)}
+.wordbook-empty {width:100%;border:0;border-radius:var(--nb-radius);padding:18px 20px;background:var(--nb-card)}
+.wordbook-empty p {margin:0;color:var(--nb-prose)}
+
+/* 时间、原句与对应题目各据一栏。状态用着色和原有标记共同区分。 */
+#studio .studio-heading {min-height:54px}
+#studio #record-title {font:680 clamp(18px,1.8vw,26px)/1.3 var(--nb-font);letter-spacing:-.035em}
+#studio .work-grid>.card {border:0;border-radius:0;background:transparent;box-shadow:none}
+#studio .card-head {border-bottom:1px solid var(--nb-rule);padding-block:4px}
+#studio .card-head h2 {font:650 18px/1.35 var(--nb-font)}
+#studio .sentence {border:0;color:var(--nb-prose)}
+#studio .sentence .en {color:var(--nb-prose);font:450 clamp(17px,1.25vw,20px)/1.62 var(--nb-font)}
+#studio .sentence .stamp {color:var(--nb-sub);font:550 12px/1.5 var(--nb-font);font-variant-numeric:tabular-nums}
+#studio .sentence.current, #studio .sentence.evidence {background:var(--nb-tint)}
+#studio .sentence.current::before {background:var(--nb-mark)}
+#studio :is(.word-now,.word-read) {color:var(--nb-link)}
+#studio .word-now {text-decoration-color:var(--nb-mark);text-decoration-thickness:2px}
+#studio .q-prompt {font:650 clamp(19px,1.6vw,25px)/1.36 var(--nb-font);letter-spacing:-.025em}
+#studio .q-kicker b, #studio .letter {background:var(--nb-well);color:var(--nb-prose)}
+#studio .opt.chosen {background:var(--nb-tint)}
+#studio .opt.chosen .letter {background:var(--nb-action);color:var(--nb-on-action)}
+#studio .opt.correct, #studio .opt.correct .letter {background:var(--nb-good-bg);color:var(--nb-good)}
+#studio .opt.incorrect, #studio .opt.incorrect .letter {background:var(--nb-bad-bg);color:var(--nb-bad)}
+#studio .answer-review .wrong, #studio .answer-review .wrong strong {color:var(--nb-bad)}
+#studio .studio-dock {background:var(--nb-paper);border-top:1px solid var(--nb-rule);box-shadow:none}
+#studio .studio-dock .play {color:var(--nb-link);font-weight:650}
+#studio .study-jumps button[aria-pressed=true] {color:var(--nb-link);background:var(--nb-tint)}
+:is(.playback-menu,.study-tool-list,#dialog,.exam-desk dialog) {background:var(--nb-paper);color:var(--nb-ink);border:1px solid var(--nb-rule)}
+#dialog .dialog-head h2 {font:680 23px/1.3 var(--nb-font)}
+#dialog :is(.field input,.field select,.field textarea,.ai-output) {background:var(--nb-card);border-color:var(--nb-rule)}
+#studio :is(.reading-menu,.playback-menu) select {
+  min-height:44px;min-width:0;max-width:65%;padding:0 5px;border:0;border-radius:8px;
+  background:transparent;color:var(--nb-link);font:550 14px/1.45 var(--nb-font);text-align:end;cursor:pointer;
+}
+#studio :is(.reading-menu,.playback-menu) select option {background:var(--nb-paper);color:var(--nb-ink)}
+/* 保留按钮已有的 aria-pressed 和键盘事件，轨道与滑块只负责表达开关状态。 */
+#studio .reading-menu button[aria-pressed] {position:relative;padding-inline-end:43px}
+#studio .reading-menu button[aria-pressed]::after {
+  content:"";position:absolute;inset-inline-end:3px;top:50%;width:32px;height:19px;
+  transform:translateY(-50%);border:1px solid var(--nb-sub);border-radius:999px;background:var(--nb-well);box-shadow:none;
+}
+#studio .reading-menu button[aria-pressed]::before {
+  content:"";position:absolute;z-index:1;inset-inline-end:19px;top:50%;width:13px;height:13px;
+  transform:translateY(-50%);border-radius:50%;background:var(--nb-sub);pointer-events:none;
+}
+#studio .reading-menu button[aria-pressed=true]::after {border-color:var(--nb-action);background:var(--nb-action)}
+#studio .reading-menu button[aria-pressed=true]::before {transform:translate(13px,-50%);background:var(--nb-on-action)}
+@media(prefers-reduced-motion:no-preference) {
+  #studio .reading-menu button[aria-pressed]::before {transition:transform 150ms ease-out}
+}
+
+/* 模考和四科答卷使用原来的控件与语义，同一题只有一个可判分的提交值。 */
+.exam-desk {--exam-serif:var(--nb-font);--exam-english:var(--nb-font);--exam-wash:var(--nb-card)}
+.exam-desk .exam-display-title em {color:var(--nb-ink);font-style:normal}
+#other-view .exam-desk :is(.exam-start,.exam-submit) {background:var(--nb-action);border-color:var(--nb-action);color:var(--nb-on-action)}
+.exam-desk .exam-art {background:var(--nb-card);border:0;border-radius:var(--nb-radius);box-shadow:none;padding:15px}
+.exam-desk .exam-print {display:none}
+.exam-desk .exam-art {grid-template-columns:1fr}
+.exam-desk .exam-track-glyph {background:var(--nb-well);color:var(--nb-link);border-radius:10px}
+.exam-desk .exam-track[aria-pressed=true] {background:var(--nb-tint);color:var(--nb-link)}
+.exam-desk .exam-question, .paper-work .read-item, .paper-work .inline-match {background:var(--nb-card);border:1px solid var(--nb-rule);border-radius:var(--nb-radius)}
+.exam-desk .exam-option input:checked+.exam-opt-body {color:var(--nb-link);border-color:var(--nb-mark);background:var(--nb-tint)}
+.exam-desk .exam-status-right {color:var(--nb-good);background:var(--nb-good-bg)}
+.exam-desk .exam-status-wrong {color:var(--nb-bad);background:var(--nb-bad-bg)}
+:root[data-look] .paper-runner {
+  --background:var(--nb-paper);--foreground:var(--nb-ink);--card:var(--nb-card);--surface:var(--nb-card);
+  --primary:var(--nb-action);--primary-foreground:var(--nb-on-action);--primary-hover:var(--action-hover);
+  --border:var(--nb-rule);--primary-strong:var(--nb-link);--primary-soft:var(--nb-tint);
+  --success:var(--nb-good);--danger:var(--nb-bad);--muted:var(--nb-sub);
+}
+.paper-runner .exam-header {background:var(--nb-paper);border-color:var(--nb-rule)}
+.paper-runner .listening-material {border-top:1px solid var(--nb-rule);padding-block:13px 5px;color:var(--nb-ink)}
+.paper-runner .listening-material small {border-radius:999px;background:var(--nb-well);padding:3px 9px;color:var(--nb-sub)}
+:root[data-look] .paper-runner .paper-question {background:var(--nb-card);border:1px solid var(--nb-rule);border-radius:var(--nb-radius);box-shadow:none}
+.paper-runner .paper-question button[aria-pressed=true]:not([data-result]) {background:var(--nb-tint);border-color:var(--nb-mark);color:var(--nb-link)}
+.paper-runner .paper-question button[data-result=correct] {background:var(--nb-good-bg);color:var(--nb-good)}
+.paper-runner .paper-question button[data-result=wrong] {background:var(--nb-bad-bg);color:var(--nb-bad)}
+.paper-runner .paper-question button[data-result=correct]>span:first-child {color:var(--nb-paper);background:var(--nb-good)}
+.paper-runner .paper-question button[data-result=wrong]>span:first-child {color:var(--nb-paper);background:var(--nb-bad)}
+.paper-runner .written-draft {background:var(--nb-paper);border:1px solid var(--nb-rule);border-radius:11px}
+
+/* 阅读外观沿用参考的悬挂页边、平面列表与单个珊瑚色当前标记。 */
+[data-look=warm] :is(.year-periods,.wordbook-empty,.wordbook-list,.library-grid .lesson-card,.book-list .book-row,.shelf-rows .shelf-item) {border-radius:0;background:transparent}
+[data-look=warm] :is(.library-grid .lesson-card,.book-list .book-row,.shelf-rows .shelf-item) {border-bottom:1px solid var(--nb-rule);padding-inline:0}
+[data-look=warm] .archive-home .resume-paper {background:transparent;border-block:1px solid var(--nb-rule);border-radius:0;padding-inline:0}
+[data-look=warm] .archive-home .resume-action {color:var(--nb-link);background:transparent}
+[data-look=warm] .archive-home .resume-paper:hover .resume-action {color:var(--nb-mark);background:transparent}
+[data-look=warm] .archive-home .paper-cover {background:var(--nb-well);color:var(--nb-ink)}
+[data-look=warm] .archive-home .year-periods,[data-look=warm] .wordbook-empty {padding-inline:0}
+[data-look=warm] #studio .sentence.current {background:var(--nb-well)}
+[data-look=warm] #studio .word-now {color:var(--nb-mark)}
+[data-look=warm] .paper-runner :is(h1,h2,h3,.question-heading p) {font-family:var(--nb-font)}
+@media (max-width:760px) {
+  .archive-home .paper-library-head {padding:0 0 18px}
+  .archive-home .paper-intro {margin-bottom:16px}
+  .archive-home .resume-paper {padding:13px 12px;gap:10px}
+  .archive-home .paper-cover {width:36px;height:48px;padding:5px 4px 4px 8px}
+  .archive-home .paper-cover span {font-size:8px}
+  .archive-home .paper-cover b {font-size:24px}
+  .archive-home .resume-copy strong {display:grid;gap:3px;font-size:17px}
+  .archive-home .resume-copy strong span+span {font-size:13px}
+  .archive-home .resume-action {padding:0 9px;gap:2px;font-size:13px}
+  .archive-home .catalog-results {margin-top:18px;gap:19px}
+  .archive-home .catalog-year>h2 {font-size:22px}
+  .archive-home .archive-tools {gap:6px 10px}
+  .archive-home .archive-search {max-width:none}
+  #studio .studio-heading {min-height:44px}
+  #studio .card-head h2 {font-size:16px}
+  .library-grid .lesson-card,.book-list .book-row {padding:13px 14px}
+  .wordbook-empty {padding:14px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .archive-home :is(.paper-series a,.resume-action), .mast .nav-item, .shell .opt {transition:background-color 150ms ease,color 150ms ease}
+}
+@media (forced-colors:active) {
+  .archive-home .paper-series a,.shell :is(.primary,.exam-start),.paper-runner button[aria-pressed=true] {border:1px solid ButtonText}
+}
+
+/* 玻璃压在内容上方。底部保留滚动余量，最后一句原文和最后一个选项都能翻到工具栏上方。 */
+body[data-route]:not([data-route=studio]) .shell, :root[data-look] .paper-runner {
+  background-color:var(--nb-paper);background-image:var(--nb-atmosphere);background-size:100% 300px;background-repeat:no-repeat;
+}
+.mast, #mobile-navigation, .archive-home .archive-tools, .archive-home .resume-paper,
+#studio .studio-dock, #studio .playback-menu, #studio .study-tool-list, #studio .reading-menu,
+#dialog, .exam-desk :is(.exam-live-banner,.exam-dialog,.exam-card-sheet), .paper-runner :is(.exam-header,.sticky.top-16,.drawer-panel,.confirm-box) {
+  -webkit-backdrop-filter:var(--nb-blur);backdrop-filter:var(--nb-blur);
+  background:var(--nb-glass-raised);border-color:var(--nb-glass-line);box-shadow:var(--nb-glass-shadow);
+}
+.mast .mast-inner, .mast #nav {background:transparent}
+.mast, #studio .studio-dock, .paper-runner :is(.exam-header,.sticky.top-16) {background:var(--nb-glass)}
+/* 底栏本身建立模糊上下文会截断弹出菜单的采样范围。让玻璃在按钮身后单独成层，
+   菜单打开后仍然可以透过自己的背景看到原文或选项。 */
+#studio .studio-dock {background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-top-color:transparent}
+#studio .studio-dock::before {
+  content:"";position:absolute;inset:-1px 0 0;z-index:-1;pointer-events:none;
+  border-top:1px solid var(--nb-glass-line);background:var(--nb-glass);box-shadow:var(--nb-glass-shadow);
+  -webkit-backdrop-filter:var(--nb-blur);backdrop-filter:var(--nb-blur);
+}
+.archive-home .archive-tools {
+  z-index:2;box-sizing:border-box;padding:5px 10px 5px 6px;border:1px solid var(--nb-glass-line);border-radius:17px;
+}
+.archive-home .archive-search {border-color:transparent;background:color-mix(in srgb,var(--nb-well) 62%,var(--nb-paper))}
+.archive-home .paper-filter select {background:var(--nb-paper);border-color:var(--nb-rule)}
+[data-look=workspace] .archive-home .resume-paper {border:1px solid var(--nb-glass-line);border-radius:20px;background:var(--nb-glass)}
+[data-look=warm] .archive-home .resume-paper {background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(min-width:1080px) {
+  .archive-home .archive-tools {position:sticky;top:9px}
+}
+@media(max-width:1079px) {
+  .mast {position:sticky;top:0;z-index:var(--z-nav)}
+}
+@media(max-width:760px) {
+  .archive-home .archive-tools {border-radius:15px;gap:2px 8px;padding:6px}
+}
+@media(min-height:480px) {
+  body[data-route=studio]:has(#studio:not([data-listen-mode=intensive])) #main {
+    padding-bottom:calc(var(--studio-dock-height) - 18px);
+  }
+  #studio :is(#sentences,#question-body) {padding-bottom:20px;scroll-padding-block-end:22px}
+}
+/* 研习室与主站共用外观变量；给真实工作区留出侧栏和手机导航的实际尺寸。 */
+body[data-study-open] {overflow:hidden}
+#embedded-room:not([hidden]) {position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--nb-paper);color:var(--nb-ink);font-family:var(--nb-font)}
+#embedded-room > header {display:flex;align-items:center;gap:16px;padding:4px clamp(12px,2vw,28px);min-height:48px;background:var(--nb-glass);border-bottom:1px solid var(--nb-glass-line)}
+#embedded-room h1 {margin:0;font:600 16px/1.4 var(--nb-font)}
+#embedded-room header button {display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--nb-link);font:500 14px/1.3 var(--nb-font);cursor:pointer}
+#embedded-room header button:hover {background:var(--nb-tint)}
+#embedded-room header button[hidden] {display:none}
+#embedded-room [data-room-help] {margin-left:auto;background:var(--nb-tint)}
+#embedded-room .room-progress {display:flex;align-items:center;justify-content:center;gap:8px;background:var(--nb-paper);font:500 14px/1.5 var(--nb-font)}
+#embedded-room .room-progress [role=status]:not([hidden]) {padding:12px 16px}
+#embedded-room [data-room-retry]:not([hidden]) {flex:none;min-height:44px;border:none;background:none;color:var(--nb-link);font-weight:600;cursor:pointer}
+#embedded-room .room-progress [hidden] {display:none}
+@media(max-width:550px) {
+  #embedded-room > header {gap:4px;padding-inline:6px}
+  #embedded-room > header button {padding-inline:6px;white-space:nowrap}
+  #embedded-room > header h1 {font-size:14px;white-space:nowrap}
+  #embedded-room[data-menu-in-header=true] > header:has([data-room-help]:not([hidden])) h1 {display:none}
+  #embedded-room > header .room-tool-picker {min-height:44px;padding-inline:5px}
+  #embedded-room .room-progress [role=status]:not([hidden]) {padding:8px}
+  #embedded-room .room-progress {padding-inline:6px}
+}
+#embedded-room [data-room-back] span {font-size:22px}
+#embedded-room iframe {flex:1;min-height:0;width:100%;border:0;background:var(--nb-paper)}
+body[data-study-open] :is(#nav,#mobile-navigation) a.study-room-nav {background:var(--nav-current);color:var(--nb-ink);font-weight:650}
+body[data-study-open] :is(#nav,#mobile-navigation) a.active:not(.study-room-nav) {background:transparent;font-weight:500}
+#embedded-room header [data-study-nav-slot], .mast [data-study-nav-slot] {display:none}
+#embedded-room[data-menu-in-header=true] header [data-study-nav-slot] {display:block;margin-left:auto}
+[data-study-nav-slot]:empty {display:none!important}
+[data-study-nav-slot] .room-shortcuts {display:grid}
+[data-study-nav-slot] .room-shortcuts button, .room-tool-picker {
+  box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:38px;width:100%;padding:5px 12px;
+  border:0;border-radius:8px;background:transparent;text-align:start;font:500 14px/1.45 var(--nb-font);color:var(--nb-sub);cursor:pointer
+}
+[data-study-nav-slot] .room-shortcuts button:is(:hover,[aria-current]), .room-tool-picker:is(:hover,:focus-within) {background:var(--nb-tint);color:var(--nb-ink)}
+.room-tool-picker {position:relative}
+[data-study-nav-slot][data-routing] .room-shortcuts button[aria-current]:not([data-pending]) {background:transparent;color:var(--nb-sub)}
+[data-study-nav-slot] .room-shortcuts button:is([data-pending],:active) {background:var(--nb-tint);color:var(--nb-ink);box-shadow:inset 2px 0 currentColor}
+.room-tool-picker select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.room-tool-picker svg {display:none}
+.room-tool-picker span:last-of-type {margin-inline-start:auto}
+#embedded-room header .room-shortcuts {display:none}
+#mobile-navigation [data-study-nav-slot] {border-inline-start:1px solid var(--nb-rule);margin-inline-start:20px;padding-inline-start:10px}
+#mobile-navigation [data-study-nav-slot] :is(button,label) {min-height:44px}
+#mobile-navigation {max-height:85dvh;overflow-y:auto}
+@media(min-width:1080px) {
+  body[data-study-open] .mast #nav {min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .mast #nav [data-study-nav-slot] {display:block;margin-inline:20px 4px;padding-inline-start:8px;border-inline-start:1px solid var(--nb-rule)}
+  html[data-rail=compact] .mast #nav [data-study-nav-slot] {margin:0;padding:0;border:0}
+  html[data-rail=compact] .mast .room-tool-picker {justify-content:center;min-height:44px}
+  html[data-rail=compact] .mast .room-tool-picker svg {display:block;fill:currentColor}
+  html[data-rail=compact] .mast :is(.room-shortcuts,.room-tool-picker span) {display:none}
+}
+
+/* 不让资源中断的浏览器停在空白页。正常载入时按钮低调，长等待再让学生选择重试。 */
+#opening {display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--nb-sub);min-height:54px}
+#opening a {display:inline-flex;align-items:center;min-height:44px;color:var(--nb-link);text-underline-offset:4px}
+#opening[data-slow]::before {display:none}
+@media(prefers-reduced-motion:no-preference){
+  #main>#opening {animation:ty-initial .18s ease-out .48s both}
+  @keyframes ty-initial {from{opacity:0} to{opacity:1}}
+}

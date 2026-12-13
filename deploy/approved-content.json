@@ -1,0 +1,17 @@
+{
+  "public/art/controls.svg": "58cac7ff6222fa3edbbe96443d3ccf49f76eb185c7396923fc31507a9ea32173",
+  "public/art/phosphor-LICENSE.txt": "ddbe6082ec3cf979db47e5af549d2849c5d6182b3e005ef91ce1dbb9eb122f11",
+  "public/art/reading.woff": "71bcc255653362746a6c0c18dd1c7ab803beef3fab4ba1266e21574e9379ea6f",
+  "public/content/open/ubc-bank-email.json": "0925da777c9fda6bb94cd8112d41fda2fee173ade159dc2b5a74fa16b616d1f6",
+  "public/content/open/ubc-bank-email.mp3": "653795267a64125549e618ed068a0df26f58a7edd6964a97533ac488c4f83f6e",
+  "public/content/open/ubc-study-abroad.json": "cc6dc2d0c7d164cfb484a5ce99409328bb380ace6d8118966cdc6c4056d5b62d",
+  "public/content/open/ubc-study-abroad.mp3": "68c4e2fab4299e8ad46b654580ef46590cd53f7d2aeecd8b6b5ebbcd9cb4ff5d",
+  "public/content/open/ubc-working-holiday.json": "f6265ea15de1c8d1ce16d2b3341447fb28f7365ca70cdefbe62754c3bf33764a",
+  "public/content/open/ubc-working-holiday.mp3": "0724feba15600a406d8dc7dae5f3487686c8306a17f72c2c2291b6a3c2671fbf",
+  "public/vendor/NotoSerifSC-OFL.txt": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6",
+  "public/vendor/pdfjs/LICENSE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+  "public/vendor/pdfjs/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+  "public/vendor/pdfjs/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+  "public/vendor/qr-encoder.LICENSE.txt": "3545c82d71d29993dfd946ee3af4b5083dcba880b52aec2759acbee6b1241125",
+  "public/vendor/qr-encoder.js": "fe694c1d5b156b2819c245235d283224902e6ba70f33116b5c31fcccafccbeef"
+}

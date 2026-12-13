@@ -1,0 +1,127 @@
+.listening-session {width:100%; min-width:0; color:var(--text); accent-color:var(--action)}
+.listening-session[hidden],.listening-session [hidden] {display:none!important}
+.listening-session section {max-width:48rem; margin-inline:auto; padding:clamp(.65rem,2.5vw,2rem)}
+.listening-session header,.listening-session .ls-seek {display:flex; align-items:center; gap:1rem}
+.listening-session header {justify-content:space-between;flex-wrap:wrap;gap:4px 14px}
+.listening-session h2 {margin:0;font-size:1.125rem;letter-spacing:-.02em}
+.listening-session [data-ls=position] {margin-right:auto}
+.listening-session [data-ls="position"],.listening-session [data-ls="time"],.listening-session .ls-status {color:var(--secondary); font-size:.875rem; font-variant-numeric:tabular-nums}
+.listening-session .ls-reading {display:grid; align-content:center; gap:1rem; min-height:clamp(10rem,30vh,18rem); padding-block:1.5rem; text-align:center; overflow-wrap:anywhere}
+.listening-session .ls-reading p {margin:0}
+.listening-session [data-ls="original"] {font-family:var(--serif,var(--body-font)); font-size:clamp(1.2rem,2vw,1.8rem); line-height:1.55;text-wrap:pretty}
+.listening-session [data-ls="translation"] {color:var(--secondary); line-height:1.65}
+.listening-session .word-now {color:var(--action); text-decoration:underline; text-decoration-thickness:.1em; text-underline-offset:.18em}
+.listening-session .ls-play,.listening-session .ls-ab {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.4rem}
+.listening-session .ls-seek {margin-block:.25rem .75rem}
+.listening-session [data-ls="time"] {white-space:nowrap}
+.listening-session input[type="range"] {flex:1; min-width:1rem; height:44px}
+.listening-session button,.listening-session summary,.listening-session select,.listening-session label {min-height:44px; font:inherit}
+.listening-session button,.listening-session select {border:1px solid var(--hairline); border-radius:.75rem; background:var(--surface); color:var(--text); padding:.4rem .8rem}
+.listening-session button:enabled:hover,.listening-session summary:hover {background:var(--panel)}
+.listening-session button.ls-primary {background:var(--action); color:var(--action-ink); border-color:var(--action); min-width:5.4rem}
+.listening-session button.ls-primary:hover {background:var(--action-hover)}
+.listening-session button:disabled,.listening-session select:disabled {opacity:.55; cursor:default}
+.listening-session :is(button,summary,select,input):focus-visible {outline:2px solid var(--action); outline-offset:3px}
+.listening-session .ls-state {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 8px;min-height:44px;text-align:center;font-size:.875rem}
+.listening-session [data-ls=countdown] {font-variant-numeric:tabular-nums;color:var(--action)}
+.listening-session [data-ls=countdown]:empty {display:none}
+.listening-session button:is([data-do=exit],[data-do=skip]) {background:transparent;border-color:transparent;color:var(--action);padding-inline:6px}
+.listening-session .ls-shadow {padding-block:8px;cursor:pointer;line-height:1.45}
+.listening-session .ls-shadow strong {color:var(--text);font-weight:600}
+.listening-session .ls-speaking {display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-block:4px 12px}
+.listening-session .ls-speaking [data-do=compare] {color:var(--action);font-weight:600}
+.listening-session .ls-shadow small {font-size:.855rem;margin-left:12px}
+.listening-session input[type=checkbox] {width:18px;height:18px;flex-shrink:0}
+.listening-session [data-ls=notice] {color:var(--secondary);font-size:.875rem}
+.listening-session .ls-options {border-top:1px solid var(--hairline)}
+.listening-session .ls-options details {padding-block:.25rem; border-bottom:1px solid var(--hairline)}
+.listening-session summary {cursor:pointer;line-height:44px;color:var(--text);border-radius:8px}
+.listening-session details[open] {padding-bottom:.75rem}
+.listening-session .ls-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.5rem 1rem}
+.listening-session label {display:flex; align-items:center; gap:.55rem; color:var(--secondary)}
+.listening-session select {min-width:0; max-width:100%}
+.listening-session .ls-ab {justify-content:flex-start; margin-bottom:.7rem}
+.listening-session .ls-ab {align-items:stretch}
+@media(max-width:520px) {
+  .listening-session section {padding:6px}
+  .listening-session header {column-gap:8px}
+  .listening-session header h2 {font-size:1rem}
+  .listening-session [data-ls=position] {font-size:.8rem}
+  .listening-session .ls-reading {padding-block:12px;gap:10px;min-height:clamp(8rem,24dvh,13rem)}
+  .listening-session .ls-seek {margin-bottom:4px}
+  .listening-session .ls-play {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .listening-session .ls-play [data-do=toggle] {min-width:0}
+  .listening-session .ls-grid {grid-template-columns:1fr}
+  .listening-session .ls-shadow small {display:block;margin-left:0}
+  .listening-session label:has(select) {justify-content:space-between}
+  .listening-session .ls-options label select {max-width:65%}
+  .listening-session .ls-ab button {padding-inline:8px}
+}
+@media(max-height:520px) {
+  .listening-session section {padding-block:4px}
+  .listening-session .ls-reading {min-height:0;padding-block:8px;gap:8px}
+  .listening-session [data-ls=original] {font-size:1.1rem}
+  .listening-session .ls-seek {margin:0}
+}
+/* 横屏时并排放原句和控制键。上下只滚动练习本身，避免收起设置后主导航挡住原句。 */
+@media(min-width:620px) and (max-height:520px) {
+  body[data-route=studio]:has(#studio[data-listen-mode=intensive]) {height:100dvh}
+  .listening-session section {
+    max-width:64rem;padding:0 4px;display:grid;column-gap:20px;
+    grid-template-columns:minmax(0,1fr) minmax(242px,.6fr);
+    grid-template-areas:"head seek" "read play" "read state" "read shadow" "notice notice" "options options";
+  }
+  .listening-session header {grid-area:head;gap:0 8px}
+  .listening-session header h2 {font-size:1rem}
+  .listening-session .ls-reading {grid-area:read;align-content:start;text-align:start}
+  .listening-session .ls-seek {grid-area:seek;gap:8px}
+  .listening-session .ls-play {grid-area:play;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .listening-session .ls-state {grid-area:state}
+  .listening-session .ls-speaking {grid-area:shadow;align-self:start;padding:0 0 4px}
+  .listening-session .ls-shadow small {display:block;margin:0;font-size:.8rem}
+  .listening-session [data-ls=notice] {grid-area:notice}
+  .listening-session .ls-options {grid-area:options}
+}
+
+/* 波形只在跟读窗口中加载。时长与数值按钮不互相挤压，手机横屏也可独立滚动。 */
+.listening-session .ls-compare {
+  width:min(39rem,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;
+  padding:clamp(16px,3vw,28px);border:1px solid var(--hairline);border-radius:22px;
+  color:var(--text);background:var(--surface);box-shadow:0 18px 72px #10101820;
+  overflow:auto;overscroll-behavior:contain;box-sizing:border-box;font-variant-numeric:tabular-nums;
+}
+.ls-compare::backdrop {background:#10101852;backdrop-filter:blur(5px)}
+.ls-compare .sc-line,.ls-compare .sc-buttons {display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ls-compare .sc-line button {margin-left:auto;border-color:transparent;color:var(--action);font-weight:550;padding-inline:10px}
+.ls-compare .sc-line span,.ls-compare small,.ls-compare .sc-note {color:var(--secondary);font-size:.875rem;line-height:1.55}
+.ls-compare .sc-text {font:1.25rem/1.55 var(--serif,var(--body-font));margin:14px 0 18px;overflow-wrap:anywhere}
+.ls-compare .sc-track {padding:8px 0;border-top:1px solid var(--hairline)}
+.ls-compare .sc-graph {position:relative;margin-block:2px 6px;color:var(--action)}
+.ls-compare [data-sc=take-graph] {color:var(--good,var(--text))}
+.ls-compare .sc-graph svg {display:block;width:100%;height:48px}
+.ls-compare .sc-graph i {position:absolute;top:0;bottom:0;width:2px;background:var(--text);border-radius:2px}
+/* 实线与虚线独立于颜色辨认。相对音高与上方共用秒数的振幅波形分区显示。 */
+.ls-compare .sc-pitch {border-top:1px solid var(--hairline);padding-top:12px;margin-top:12px}
+.ls-compare .sc-pitch svg {display:block;width:100%;height:74px;margin-block:6px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ls-compare .sc-pitch span {display:inline-flex;align-items:center;gap:6px}
+.ls-compare .sc-pitch .sc-source {margin-left:auto}
+.ls-compare .sc-pitch span::before {content:"";width:20px;border-top:2px solid var(--action)}
+.ls-compare .sc-pitch .sc-voice::before {border-top:2px dashed var(--good,var(--text))}
+.ls-compare [data-sc=source-path] {stroke:var(--action);stroke-width:2.1}
+.ls-compare [data-sc=voice-path] {stroke:var(--good,var(--text));stroke-width:2.1}
+.ls-compare .sc-pitch small {display:block}
+.ls-compare [data-sc=pauses] {color:var(--text)}
+.ls-compare [data-sc=status] {font-size:.94rem;margin:8px 0;color:var(--text)}
+.ls-compare [data-sc=status]:empty {display:none}
+.ls-compare .sc-buttons {margin-top:16px}
+.ls-compare [data-sc=record] {min-width:7.5rem}
+.ls-compare [data-sc=record].recording {background:#ab322b;color:#fff}
+.ls-compare .sc-privacy {margin:14px 0 0}
+@media(max-width:520px) {
+  .listening-session .ls-speaking .ls-shadow {flex:1 1 9rem}
+  .listening-session .ls-speaking [data-do=compare] {padding-inline:10px}
+  .ls-compare .sc-buttons {gap:8px}
+  .ls-compare .sc-buttons button,.ls-compare .sc-buttons [data-sc=record] {flex:1 0 auto;min-width:0;padding-inline:7px}
+  .ls-compare .sc-text {font-size:1.125rem;margin-block:10px}
+  .ls-compare .sc-line {gap:4px 8px}
+}

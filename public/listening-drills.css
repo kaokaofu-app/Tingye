@@ -1,0 +1,106 @@
+/* 练习用实色遮住后面的原文，盲听和听写才不会提前露出答案。 */
+dialog.ld-dialog {
+  box-sizing:border-box; width:min(42rem,calc(100% - 2rem)); max-width:none;
+  height:fit-content; max-height:calc(100dvh - 2rem); margin:auto; padding:0;
+  overflow:auto; overscroll-behavior:contain;
+  background:var(--surface); color:var(--text); border:1px solid var(--hairline);
+  border-radius:var(--radius); font:1rem/1.65 var(--body-font);
+}
+dialog.ld-dialog::backdrop {background:var(--panel)}
+dialog.ld-dialog [hidden] {display:none!important}
+.ld-body {padding:clamp(1rem,3vw,1.5rem);min-width:0;overflow-wrap:anywhere}
+.ld-body header,.ld-body footer,.ld-actions,.ld-picker-tools,.ld-choices {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.5rem;
+}
+.ld-body header,.ld-body footer { justify-content:space-between }
+.ld-body header {margin:0;position:static}
+.ld-body footer {margin:1rem 0 0;padding-top:.75rem;border-top:1px solid var(--hairline)}
+.ld-body h2 {margin:0;font-size:1.35rem;font-weight:650;letter-spacing:-.02em;color:var(--text)}
+.ld-body p { margin:.75rem 0 }
+.ld-body .ld-progress,.ld-body .ld-stats,.ld-picker-tools [data-count],.ld-pick-list time {
+  color:var(--secondary); font-size:.875rem; font-variant-numeric:tabular-nums;
+}
+.ld-dialog button,.ld-dialog summary,.ld-dialog select {
+  min-height:44px; min-width:44px; font:inherit; cursor:pointer;
+}
+.ld-dialog button {
+  padding:.35rem .85rem; background:var(--panel); border:1px solid transparent;
+  border-radius:var(--radius-small); color:var(--text);max-width:100%;overflow-wrap:anywhere;
+}
+.ld-dialog [data-do=close] {background:transparent;color:var(--action);padding-inline:6px}
+.ld-dialog .ld-player {margin-bottom:6px}
+.ld-dialog button:enabled:hover,.ld-dialog .ld-slot[aria-pressed=true] {
+  background:var(--tint); color:var(--action); border-color:var(--action);
+}
+.ld-dialog button:disabled { opacity:.55; cursor:default }
+.ld-dialog .ld-primary { background:var(--action); color:var(--action-ink) }
+.ld-dialog :focus-visible { outline:2px solid var(--action); outline-offset:2px }
+.ld-dialog h2[tabindex="-1"]:focus {outline:none}
+.ld-dialog .ld-feedback,.ld-choices {scroll-margin-block:12px}
+.ld-dialog .ld-sentence,.ld-reference {
+  margin:.9rem 0; font-size:clamp(1.08rem,2vw,1.25rem); line-height:1.85;
+  white-space:pre-wrap; overflow-wrap:anywhere;
+}
+.ld-gap { display:inline-block; color:var(--secondary); letter-spacing:.04em }
+.ld-dialog .ld-slot,.ld-sentence input {
+  vertical-align:baseline; margin:.12rem 0; border:1px solid var(--hairline);
+  border-radius:6px; color:var(--text); background:var(--panel); font:inherit;
+}
+.ld-sentence input { box-sizing:border-box; width:8ch; max-width:100%; min-height:44px; padding:0 .35em }
+@supports (field-sizing:content) {
+  .ld-sentence input {field-sizing:content;width:auto;min-width:7.5ch;max-width:min(100%,24ch)}
+}
+.ld-sentence input::placeholder {color:var(--secondary);font:500 .8rem var(--body-font);opacity:1}
+.ld-dialog .ld-sentence :is([data-invalid],[aria-invalid=true]) {border-color:var(--action);border-bottom-width:3px}
+.ld-dialog .ld-slot {padding-inline:.5rem;font-size:1rem}
+.ld-choices { margin:.75rem 0 }
+.ld-choices button {padding-inline:.7rem}
+.ld-settings {margin:0}
+.ld-settings[open] {padding-bottom:.5rem}
+.ld-settings summary { display:list-item; width:fit-content; padding:.45rem 0; box-sizing:border-box; color:var(--secondary) }
+.ld-settings label,.ld-pick-list label { display:flex; align-items:center; min-height:44px; gap:.6rem }
+.ld-settings input[type=number],.ld-settings select { background:var(--panel); color:var(--text); padding:.25rem .4rem; border:1px solid var(--hairline); border-radius:6px }
+.ld-settings input[type=number] { width:5rem; min-height:44px }
+.ld-dialog input[type=checkbox] { width:1.1rem; height:1.1rem; accent-color:var(--action) }
+.ld-picker-tools { justify-content:space-between }
+.ld-pick-list { overflow:auto; max-height:45dvh; margin:.75rem 0; overscroll-behavior:contain }
+.ld-pick-list label { padding:0 .6rem; border-bottom:1px solid var(--hairline); cursor:pointer }
+.ld-mask-choice {display:flex;align-items:center;gap:.5rem;min-height:44px;color:var(--secondary)}
+.ld-mask-choice,.ld-settings summary {font-size:.9rem}
+.ld-pick-list label { padding-block:.5rem }
+.ld-pick-list label>span { min-width:0; overflow-wrap:anywhere }
+.ld-pick-list label span[lang] { display:block }
+.ld-pick-list small { color:var(--secondary) }
+.ld-pick-list input { flex-shrink:0 }
+.ld-pick-list time { margin-left:auto }
+.ld-writing { display:block; margin:1rem 0; color:var(--secondary) }
+.ld-writing textarea {
+  display:block; box-sizing:border-box; width:100%; min-height:6rem; margin:.5rem 0 0;
+  padding:.65rem .8rem; resize:vertical; border:1px solid var(--hairline); border-radius:var(--radius-small);
+  color:var(--text); background:var(--page); font:inherit;
+}
+.ld-feedback {overflow-wrap:anywhere;color:var(--action)}
+.ld-dialog .ld-audio-error,.ld-dialog .ld-unsaved {font-size:.9rem;color:var(--text);padding:8px 12px;border-radius:10px;background:var(--panel)}
+.ld-dialog .ld-unsaved button {color:var(--action);text-decoration:underline}
+.ld-feedback:empty { display:none }
+@media(max-width:480px) {
+  dialog.ld-dialog { width:calc(100% - 1rem); max-height:calc(100dvh - 1rem) }
+  .ld-dialog .ld-body {padding:12px 14px}
+  .ld-body .ld-progress,.ld-body .ld-stats {margin:4px 0 10px}
+  .ld-dialog .ld-sentence {margin:.5rem 0;line-height:1.7}
+  .ld-dialog button {padding-inline:.58rem}
+  .ld-dialog .ld-slot {padding-inline:.4rem}
+  .ld-dialog .ld-actions,.ld-dialog footer,.ld-dialog .ld-choices {gap:5px}
+  .ld-dialog .ld-player,.ld-dialog footer {flex-wrap:nowrap}
+  .ld-dialog .ld-player button,.ld-dialog footer button {padding-inline:7px}
+  .ld-dialog .ld-writing {margin:.5rem 0}
+  .ld-dialog footer {margin-top:.75rem}
+}
+@media(max-width:360px) {
+  .ld-dialog .ld-player button,.ld-dialog footer button {font-size:.925rem}
+}
+@media(max-height:480px) {
+  .ld-dialog .ld-body {padding-block:10px}
+  .ld-dialog .ld-progress,.ld-dialog .ld-stats {margin:0 0 .25rem}
+  .ld-dialog .ld-pick-list {max-height:36dvh}
+}

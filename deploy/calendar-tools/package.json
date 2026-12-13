@@ -1,0 +1,13 @@
+{
+  "name": "tingye-calendar-verification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "仅在本地独立解读听页生成的 iCalendar 文件，不进入网站发布包",
+  "scripts": {
+    "test": "node --test verify.mjs"
+  },
+  "devDependencies": {
+    "ical.js": "2.2.1"
+  }
+}

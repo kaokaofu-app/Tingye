@@ -1,0 +1,20 @@
+{
+  "name": "tingye-lesson-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "diff": "9.0.0",
+    "marked": "18.4.1",
+    "minisearch": "7.2.0",
+    "ts-fsrs": "6.0.1"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}

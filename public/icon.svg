@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>听页 · 对话与声波</title>
+  <rect width="64" height="64" rx="15" fill="#176255"/>
+  <path fill="#fbf4ec" d="M16 13h32a5 5 0 0 1 5 5v23a5 5 0 0 1-5 5H31L17 56V46h-1a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5Z"/>
+  <path fill="none" stroke="#176255" stroke-width="5" stroke-linecap="round" d="M22 27v7m10-13v17m10-13v9"/>
+</svg>

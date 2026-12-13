@@ -1,0 +1,360 @@
+{
+  "id": "ubc-bank-email",
+  "title": "一封假冒银行的邮件",
+  "subtitle": "The Bank",
+  "collection": "UBC 开放教材",
+  "type": "生活对话",
+  "level": "中高级",
+  "source": {
+    "name": "UBC Okanagan · Media Literacy",
+    "url": "https://education.ok.ubc.ca/research-partnerships/english-as-an-additional-language/eal-oer/",
+    "rights": "Derek Coldwell、Manveen Kaur Singla 与英属哥伦比亚大学 Okanagan School of Education（2024）。 录音、原题及本页改编采用 CC BY-NC-SA 4.0。原音保留，新增逐句时间轴、中文译解与词条。仅限非商业分享，并须署名及相同方式共享。",
+    "public": true,
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "credit": "Derek Coldwell、Manveen Kaur Singla 与英属哥伦比亚大学 Okanagan School of Education（2024）。",
+    "workbook": "https://education.ok.ubc.ca/wp-content/uploads/sites/96/2024/08/Media-literacy-workbook.pdf",
+    "answerKey": "https://education.ok.ubc.ca/wp-content/uploads/sites/96/2024/09/Media-literacy-answer-key.pdf",
+    "recording": "https://education.ok.ubc.ca/wp-content/uploads/sites/96/2024/08/Track-2-The-Bank.wav",
+    "sourceRecordingSha256": "9d849fb1245bc444c932d5386f5ed25eb780d24dff59dc5abbcb9e71eeafb82b",
+    "originalSection": "Media Literacy, Track 2, Activity J, p. 15.",
+    "questionOrigin": "原教材单选题，题号保留在 originalNumber，答案按原作者答案册核对。"
+  },
+  "audio": {
+    "src": "/content/open/ubc-bank-email.mp3",
+    "duration": 54.441,
+    "peaks": [
+      0.714,
+      0.632,
+      0.606,
+      0.479,
+      0.641,
+      0.463,
+      0.44,
+      0.679,
+      0.534,
+      0.332,
+      0.402,
+      0.276,
+      0.183,
+      0.366,
+      0.789,
+      0.593,
+      0.497,
+      0.262,
+      0.308,
+      0.342,
+      0.024,
+      0.732,
+      0.412,
+      0.835,
+      0.584,
+      0.608,
+      0.647,
+      0.881,
+      0.542,
+      0.533,
+      0.394,
+      0.614,
+      0.879,
+      0.339,
+      0.297,
+      0.499,
+      0.541,
+      0.42,
+      0.584,
+      0.49,
+      0.467,
+      0.509,
+      0.416,
+      0.468,
+      0.293,
+      0.179,
+      0.005,
+      0.705,
+      0.688,
+      0.761,
+      0.719,
+      0.045,
+      0.955,
+      0.732,
+      0.014,
+      0.206,
+      0.289,
+      0.487,
+      0.362,
+      0.599,
+      0.718,
+      0.3,
+      0.301,
+      0.188,
+      0.265,
+      0.265,
+      0.18,
+      0.617,
+      0.423,
+      0.352,
+      0.224,
+      0.312,
+      0.33,
+      0.18,
+      0.516,
+      0.712,
+      1.0,
+      0.358,
+      0.694,
+      0.671,
+      0.234,
+      0.319,
+      0.003,
+      0.189,
+      0.24,
+      0.387,
+      0.238,
+      0.229,
+      0.178,
+      0.054,
+      0.323,
+      0.318,
+      0.424,
+      0.262,
+      0.174,
+      0.199,
+      0.199,
+      0.148,
+      0.117,
+      0.096,
+      0.134,
+      0.212,
+      0.182,
+      0.239,
+      0.242,
+      0.262,
+      0.251,
+      0.309
+    ],
+    "sha256": "653795267a64125549e618ed068a0df26f58a7edd6964a97533ac488c4f83f6e"
+  },
+  "sentences": [
+    {
+      "id": "s01",
+      "start": 3.15,
+      "end": 6.33,
+      "speaker": "Anna",
+      "en": "Okay, so my friend is in a bit of a pickle.",
+      "zh": "我有个朋友遇到了点麻烦。"
+    },
+    {
+      "id": "s02",
+      "start": 6.33,
+      "end": 10.21,
+      "speaker": "Anna",
+      "en": "He fell for a scam email that was pretending to be his bank.",
+      "zh": "他相信了一封假冒他开户银行的诈骗邮件。"
+    },
+    {
+      "id": "s03",
+      "start": 10.21,
+      "end": 11.36,
+      "speaker": "Ryan",
+      "en": "Oh no!",
+      "zh": "糟了！"
+    },
+    {
+      "id": "s04",
+      "start": 11.36,
+      "end": 13.42,
+      "speaker": "Ryan",
+      "en": "Please tell me he didn't lose any money.",
+      "zh": "快告诉我，他没损失钱吧？"
+    },
+    {
+      "id": "s05",
+      "start": 13.42,
+      "end": 15.02,
+      "speaker": "Ryan",
+      "en": "He might never get it back.",
+      "zh": "钱一旦没了，他可能就再也追不回来了。"
+    },
+    {
+      "id": "s06",
+      "start": 15.02,
+      "end": 23.27,
+      "speaker": "Anna",
+      "en": "Thankfully, he realized it was a scam, but only after his bank called and said there were strange purchases on his card.",
+      "zh": "幸好他最后发现这是骗局，不过那是在银行打电话说他的卡有异常消费之后。"
+    },
+    {
+      "id": "s07",
+      "start": 23.27,
+      "end": 25.66,
+      "speaker": "Ryan",
+      "en": "That's great that they caught it right off the hop!",
+      "zh": "还好他们很快就发现了！"
+    },
+    {
+      "id": "s08",
+      "start": 25.66,
+      "end": 27.28,
+      "speaker": "Ryan",
+      "en": "No harm done then?",
+      "zh": "那就没造成损失吧？"
+    },
+    {
+      "id": "s09",
+      "start": 27.28,
+      "end": 37.28,
+      "speaker": "Anna",
+      "en": "Well, not exactly, because in the scam email it also asked for his Social Insurance Number, and he gave it to them thinking it was actually his bank.",
+      "zh": "也不尽然。诈骗邮件还索要他的社会保险号，他以为真是自己的银行，就把号码给了对方。"
+    },
+    {
+      "id": "s10",
+      "start": 37.28,
+      "end": 38.69,
+      "speaker": "Ryan",
+      "en": "Oh, that's awful!",
+      "zh": "哎，这下可糟了！"
+    },
+    {
+      "id": "s11",
+      "start": 38.69,
+      "end": 41.34,
+      "speaker": "Ryan",
+      "en": "He is so cooked if they steal his identity.",
+      "zh": "要是有人盗用他的身份，他就惨了。"
+    },
+    {
+      "id": "s12",
+      "start": 41.34,
+      "end": 44.8,
+      "speaker": "Anna",
+      "en": "Yeah, the poor guy is probably sweating bullets.",
+      "zh": "是啊，可怜的家伙估计都紧张得直冒汗了。"
+    },
+    {
+      "id": "s13",
+      "start": 44.8,
+      "end": 50.15,
+      "speaker": "Anna",
+      "en": "He probably should have checked the sender of the email or called his bank before doing anything.",
+      "zh": "在采取行动之前，他真该先看看发件人，或者打电话向银行确认。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "originalNumber": 1,
+      "prompt": "What do you think the slang \"to be in a pickle\" means?",
+      "options": [
+        "To be happy and content",
+        "To be in a difficult or tricky situation",
+        "To be wealthy and successful",
+        "To be excited and thrilled"
+      ],
+      "answer": 1,
+      "evidence": [
+        "s01",
+        "s02"
+      ],
+      "explanation": "Anna 先说朋友 in a pickle，紧接着说他相信了假冒银行的邮件。后一句给出了前一句的具体情境：朋友惹上了麻烦。",
+      "optionNotes": [
+        "被骗的处境和满足感不符。",
+        "tricky situation 正是她下面要讲的麻烦。",
+        "没有证据表示他富有或事业有成。",
+        "遇到诈骗的人没有表现出兴奋。"
+      ]
+    },
+    {
+      "id": "q2",
+      "originalNumber": 2,
+      "prompt": "When someone says \"off the hop\" what are they most likely doing?",
+      "options": [
+        "Ignoring instructions",
+        "right away or immediately",
+        "Making a mistake",
+        "Waiting for something patiently"
+      ],
+      "answer": 1,
+      "evidence": [
+        "s06",
+        "s07"
+      ],
+      "explanation": "银行发现交易异常后主动联系持卡人，Ryan 庆幸他们发现得及时。right off the hop 在这里表示马上。",
+      "optionNotes": [
+        "原声中没人提到忽略操作说明。",
+        "immediately 对应 Ryan 赞许的处理速度。",
+        "这句话表扬的是银行的反应。",
+        "耐心等待与立即发现正相反。"
+      ]
+    },
+    {
+      "id": "q3",
+      "originalNumber": 3,
+      "prompt": "What do you think the slang \"he is cooked\" mean?",
+      "options": [
+        "He is well-prepared",
+        "He is exhausted or finished",
+        "He is angry",
+        "He is successful"
+      ],
+      "answer": 1,
+      "evidence": [
+        "s09",
+        "s11"
+      ],
+      "explanation": "被骗走身份信息后，Ryan 担心朋友一旦遭遇身份盗用就完了。原题 B 有两个近义表述，此处贴切的是 finished。",
+      "optionNotes": [
+        "朋友实际上没有提前核实邮件。",
+        "这里取 finished（完了、麻烦大了）的意思。",
+        "Ryan 强调危险后果，没在描述朋友生气。",
+        "在这里 cooked 是负面的。"
+      ]
+    },
+    {
+      "id": "q4",
+      "originalNumber": 4,
+      "prompt": "If a student says they were \"sweating bullets\" before an exam, what do they mean?",
+      "options": [
+        "They were well-prepared",
+        "They were very relaxed",
+        "They were extremely nervous",
+        "They were indifferent"
+      ],
+      "answer": 2,
+      "evidence": [
+        "s12"
+      ],
+      "explanation": "在原声里，朋友担心身份信息被盗用，紧张得冒汗。题目把同一句表达换到了考前场景，情绪仍是极度紧张。",
+      "optionNotes": [
+        "这个表达并不说明复习得如何。",
+        "relaxed 与紧张相反。",
+        "extremely nervous 对应担心得直冒汗。",
+        "indifferent 是无所谓，与忧虑的语气不符。"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "term": "be in a pickle",
+      "meaning": "陷入困境；遇上棘手的事"
+    },
+    {
+      "term": "fall for a scam",
+      "meaning": "相信了骗局；上当"
+    },
+    {
+      "term": "right off the hop",
+      "meaning": "（加拿大口语）马上，一开始就"
+    },
+    {
+      "term": "sweat bullets",
+      "meaning": "非常紧张，吓得冒汗"
+    },
+    {
+      "term": "steal someone's identity",
+      "meaning": "盗用某人的身份"
+    }
+  ],
+"wordTimings":{"s01":[0,112,112,120,120,138,138,176,176,210,210,220,220,230,230,242,242,254,254,266,266,318],"s02":[0,58,58,104,104,130,130,148,148,178,178,204,204,224,224,238,238,274,274,294,294,306,306,326,326,360],"s03":[0,60,60,114],"s04":[0,54,54,74,74,86,86,100,100,118,118,134,134,150,150,202],"s05":[0,22,22,42,42,66,66,84,84,96,96,142],"s06":[0,114,114,120,120,156,156,176,176,192,192,206,206,268,268,324,324,386,386,434,434,456,456,484,484,538,538,564,564,598,598,620,620,640,640,678,678,720,720,748,748,764,764,820],"s07":[0,76,76,96,96,112,112,122,122,140,140,150,150,164,164,184,184,196,196,239],"s08":[0,64,64,84,84,106,106,138],"s09":[0,118,118,136,136,192,192,246,246,264,264,276,276,304,304,342,342,362,362,394,394,438,438,458,458,482,482,536,536,584,584,638,638,702,702,714,714,742,742,754,754,764,764,786,786,814,814,844,844,870,870,914,914,950,950,980],"s10":[0,74,74,96,96,141],"s11":[0,56,56,70,70,90,90,130,130,150,150,162,162,184,184,202,202,236],"s12":[0,124,124,134,134,158,158,180,180,196,196,234,234,280,280,346],"s13":[0,66,66,116,116,142,142,158,158,188,188,208,208,240,240,252,252,264,264,304,304,330,330,358,358,374,374,400,400,432,432,462,462,535]}
+}

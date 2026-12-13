@@ -1,0 +1,17 @@
+{
+  "name": "tingye-shadow-tools",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "peaks": "node peaks.mjs",
+    "pitch": "node peaks.mjs --pitch"
+  },
+  "dependencies": {
+    "pitchy": "4.1.0",
+    "wavesurfer.js": "8.1.2"
+  }
+}

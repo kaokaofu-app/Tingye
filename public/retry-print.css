@@ -1,0 +1,195 @@
+/* 只在打开重练卷时锁住背景，页面正常浏览与其他弹窗不受影响。 */
+@media screen {
+  html:has(#retry-print[open]) { overflow:hidden; }
+  #retry-print {
+    --rp-pad:clamp(18px,3vw,32px);
+    width:min(920px,calc(100vw - 48px)); height:min(890px,calc(100vh - 48px));
+    height:min(890px,calc(100dvh - 48px)); max-width:100%; max-height:100%;
+    margin:auto; padding:0; overflow:hidden; border:1px solid var(--nb-glass-line);
+    border-radius:24px; box-shadow:0 20px 92px rgb(21 23 33 / .16);
+    background:var(--nb-paper); color:var(--nb-ink);
+    font:400 16px/1.55 var(--nb-font); overflow-wrap:anywhere; overscroll-behavior:contain;
+  }
+  #retry-print[open] {display:flex; flex-direction:column}
+  #retry-print::backdrop {background:rgb(24 24 32 / .32); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px)}
+}
+@media screen and (min-width:701px) {
+  #retry-print:has([data-rp-picker]:not([hidden])) {height:fit-content; max-height:calc(100dvh - 48px)}
+  #retry-print [data-rp-picker] {flex:0 1 auto}
+}
+
+#retry-print [hidden] {display:none!important}
+#retry-print-output {display:none}
+.rp-paper {
+  --rp-text:var(--nb-ink); --rp-note:var(--nb-sub); --rp-rule:var(--nb-rule);
+  color:var(--rp-text); font:400 16px/1.58 var(--nb-font); overflow-wrap:anywhere;
+}
+.rp-paper :is(h2,h3,h4,h5,p,ol) {margin:0; padding:0; color:inherit; letter-spacing:normal; font:inherit}
+.rp-paper :is(h2,h3,h4,h5,b) {font-weight:660}
+.rp-paper ol {list-style:none}
+.rp-paper [lang=en] {font-family:Georgia,"Times New Roman",var(--nb-font); font-size:1.06em}
+.rp-paper .rp-cover {
+  display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:.5em 1em;
+  padding-bottom:.72em; border-bottom:1.75px solid var(--rp-text);
+}
+.rp-paper :is(.rp-cover p,.rp-note,.rp-range,.rp-cite) {font:400 .875em/1.55 var(--nb-font); color:var(--rp-note)}
+.rp-paper .rp-cover h2, .rp-paper .rp-answers h2 {font-size:1.64em; line-height:1.4; font-weight:700; letter-spacing:-.018em}
+.rp-paper .rp-note {margin-top:.66em}
+.rp-paper .rp-edition {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5em;
+  padding:.4em 0; margin-top:1.5em; border-bottom:1px solid var(--rp-rule);
+  font-size:1.08em; font-weight:680;
+}
+.rp-paper .rp-kind {display:flex; align-items:center; gap:.15em 1em; flex-wrap:wrap; margin-top:1.2em}
+.rp-paper .rp-key-title {border-bottom:1px solid var(--rp-rule); margin:1.25em 0 .5em; padding-bottom:.3em}
+.rp-paper .rp-passage {margin:.68em 0 1em; line-height:1.6}
+.rp-paper .rp-passage p+p {margin-top:.58em}
+.rp-paper .rp-passage .rp-blank {border-bottom:1px solid currentColor; padding:0 .55em; white-space:nowrap}
+.rp-paper .rp-bank {border-block:1px solid var(--rp-rule); padding:.8em 0}
+.rp-paper .rp-bank ol {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.2em .8em}
+.rp-paper .rp-blanks {display:flex; flex-wrap:wrap; gap:.5em 1.35em; margin-top:1em}
+.rp-paper .rp-blanks > span {white-space:nowrap}
+.rp-paper .rp-line {display:inline-block; width:2.6em; height:.86em; border-bottom:1px solid currentColor; margin-left:.4em}
+.rp-paper .rp-number {font-weight:680; font-variant-numeric:tabular-nums}
+.rp-paper .rp-item {margin-top:.86em}
+.rp-paper .rp-prompt {display:grid; grid-template-columns:auto auto minmax(0,1fr); align-items:baseline}
+.rp-paper .rp-prompt [lang=en] {margin-left:.8em}
+.rp-paper .rp-options {display:grid; gap:.2em; margin:.35em 0 0 1em}
+.rp-paper .rp-options li {display:grid; grid-template-columns:1.45em minmax(0,1fr)}
+.rp-paper .rp-options b {white-space:nowrap}
+.rp-paper .rp-answers {margin-top:3em; padding-top:2em; border-top:2px solid var(--rp-text)}
+.rp-paper .rp-answer {margin:1em 0}
+.rp-paper .rp-answer p {margin-top:.25em}
+.rp-paper .rp-cite {margin-right:.6em; font-variant-numeric:tabular-nums}
+.rp-paper .rp-answer .rp-spoken {font-weight:600}
+@media screen {
+  #retry-print :is(.rp-head h2,.rp-empty h3,.rp-empty p,.rp-info) {margin:0}
+  #retry-print :is(button,a,.rp-foot label,.rp-pick-title) {
+    display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; min-width:44px;
+    font:600 15px/1.4 var(--nb-font); color:var(--nb-link); text-decoration:none; border-radius:12px;
+    cursor:pointer; transition:background-color 160ms,opacity 160ms;
+  }
+  #retry-print :is(button,a) {padding:0 10px; background:transparent; border:0; box-shadow:none}
+  #retry-print :is(button,a):hover {background:var(--nb-well)}
+  #retry-print :is(button,a):active {opacity:.74}
+  #retry-print :is(button,a,input,.rp-scroll):focus-visible {outline:2px solid var(--nb-focus); outline-offset:2px}
+  #retry-print .rp-scroll:focus-visible {outline-offset:-3px}
+  #retry-print #rp-title:focus {outline:none}
+  #retry-print button:disabled {opacity:.52; cursor:default}
+  #retry-print :is(.rp-head,.rp-foot,.rp-summary) {
+    display:flex; flex:none; justify-content:space-between; align-items:center; gap:12px;
+    padding:12px var(--rp-pad); background:var(--nb-atmosphere);
+  }
+  #retry-print .rp-head {border-bottom:1px solid var(--nb-rule)}
+  #retry-print .rp-head h2 {font:670 22px/1.32 var(--nb-font); color:var(--nb-ink); letter-spacing:-.02em}
+  #retry-print .rp-head .rp-close {border-radius:50%; margin-inline-start:auto; color:var(--nb-prose); background:var(--nb-well)}
+  #retry-print .rp-foot {border-top:1px solid var(--nb-rule)}
+  #retry-print .rp-summary {color:var(--nb-sub); min-height:48px; padding-block:2px; font-size:14px; font-variant-numeric:tabular-nums}
+  #retry-print .rp-foot .rp-primary {border-radius:13px; background:var(--nb-action); color:var(--nb-on-action); padding-inline:20px}
+  #retry-print .rp-primary:hover:enabled {background:color-mix(in srgb,var(--nb-action) 89%,var(--nb-ink))}
+  #retry-print :is(.rp-foot label,.rp-pick-title) {justify-content:flex-start; color:var(--nb-ink); gap:10px}
+  #retry-print input[type=checkbox] {
+    appearance:auto; padding:0; width:19px; height:19px; min-height:0; min-width:0; border-radius:5px;
+    accent-color:var(--nb-mark); margin:0; cursor:pointer; flex:none;
+  }
+  #retry-print .rp-scroll {min-height:0; flex:1; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:0 var(--rp-pad) 24px}
+  #retry-print .rp-empty {max-width:27em; margin:16% auto 0; text-align:center}
+  #retry-print .rp-empty h3 {font-size:20px; margin-bottom:12px; color:var(--nb-ink)}
+  #retry-print :is(.rp-empty p,.rp-info) {color:var(--nb-sub); padding-block:10px; font-size:15px}
+  #retry-print .rp-alert {font-size:14px; padding:8px var(--rp-pad); color:var(--nb-bad)}
+  #retry-print .rp-pick-set {padding:12px 0 20px; border-top:1px solid var(--nb-rule)}
+  #retry-print .rp-pick-title {font-size:16px; font-weight:650}
+  #retry-print .rp-pick-row {display:grid; grid-template-columns:5.4em minmax(0,1fr); gap:4px; margin-top:8px}
+  #retry-print .rp-pick-row > span {font-size:14px; color:var(--nb-sub); line-height:44px}
+  #retry-print .rp-pick-row > div {display:flex; gap:6px; flex-wrap:wrap}
+  #retry-print .rp-pick {display:block; position:relative; width:44px; height:44px; cursor:pointer}
+  #retry-print .rp-pick input[type=checkbox] {opacity:0; width:100%; height:100%; position:absolute; inset:0; z-index:1}
+  #retry-print .rp-pick span {
+    display:grid; place-items:center; width:100%; height:100%; color:var(--nb-prose); font-variant-numeric:tabular-nums;
+    font-weight:550; border:1px solid var(--nb-rule); border-radius:12px; background:var(--nb-card); font-size:15px;
+  }
+  #retry-print .rp-pick input:checked + span {
+    background:color-mix(in srgb,var(--nb-mark) 12%,var(--nb-card));
+    color:var(--nb-link); border-color:color-mix(in srgb,var(--nb-mark) 28%,var(--nb-card));
+  }
+  #retry-print .rp-pick input:checked + span::after {
+    content:""; position:absolute; right:5px; top:6px; width:6px; height:3px;
+    border:solid currentColor; border-width:0 0 1.5px 1.5px; transform:rotate(-45deg);
+  }
+  #retry-print .rp-pick input:hover + span {border-color:var(--nb-mark)}
+  #retry-print .rp-pick input:focus-visible + span {outline:2px solid var(--nb-focus); outline-offset:1px}
+  #retry-print .rp-paper {
+    background:var(--nb-card); border:1px solid var(--nb-rule); border-radius:var(--nb-radius);
+    padding:clamp(22px,4vw,50px); max-width:810px; margin:auto;
+  }
+  #retry-print .rp-original, #retry-print .rp-audio {font-size:14px; padding-inline:6px}
+  #retry-print .rp-audio {margin-left:auto}
+  #retry-print audio {display:block; width:100%; margin-top:6px}
+  #retry-print .rp-audio-error {font-size:14px; color:var(--nb-bad)}
+}
+@media screen and (max-width:700px) {
+  #retry-print {
+    width:100%; height:100%; height:100dvh; max-height:100dvh; border:none; border-radius:0; --rp-pad:16px;
+    padding-top:env(safe-area-inset-top);
+  }
+  #retry-print .rp-head {padding-block:9px; gap:6px}
+  #retry-print .rp-head h2 {font-size:19px}
+  #retry-print .rp-head [data-rp-back] {padding:0; padding-right:7px; gap:3px}
+  #retry-print .rp-foot {gap:6px; padding-block:10px calc(10px + env(safe-area-inset-bottom))}
+  #retry-print .rp-foot label {font-size:14px; gap:6px}
+  #retry-print .rp-foot .rp-primary {font-size:14px; padding-inline:13px}
+  #retry-print .rp-pick-row {display:block; margin-top:5px}
+  #retry-print .rp-pick-row > span {display:block; line-height:32px}
+  #retry-print .rp-pick-row > div {gap:7px}
+  #retry-print .rp-pick-title {font-size:15px}
+  #retry-print .rp-scroll[data-rp-preview] {background:var(--nb-card); padding-top:1rem}
+  #retry-print .rp-paper {border:none; padding:0; font-size:15px}
+  #retry-print .rp-paper .rp-edition {gap:0; font-size:1em}
+  #retry-print .rp-paper .rp-name {display:none}
+  #retry-print .rp-bank ol {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #retry-print .rp-paper .rp-prompt {display:block}
+  #retry-print .rp-paper .rp-options {margin-left:0}
+  #retry-print .rp-paper .rp-kind {gap:.12em .6em}
+}
+@media screen and (max-height:520px) {
+  #retry-print :is(.rp-head,.rp-foot,.rp-summary) {padding-block:2px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #retry-print :is(button,a) {transition:none}
+}
+@media (forced-colors:active) {
+  #retry-print .rp-pick input:checked + span, #retry-print .rp-primary {outline:2px solid Highlight}
+}
+
+/* 命名纸面仅作用于重练卷，其他页面沿用浏览器默认纸张。问答分隔始终是物理新页。 */
+@page retrySheet {
+  size:A4; margin:15mm 16mm 16mm;
+  @bottom-center {content:counter(page) " / " counter(pages); font:9pt Arial,sans-serif; color:#555}
+}
+@media print {
+  html:has(#retry-print-output), body:has(#retry-print-output) {
+    display:block!important; overflow:visible!important; height:auto!important; min-height:0!important;
+    margin:0!important; padding:0!important; width:auto!important; background:white!important;
+    color-scheme:light!important;
+  }
+  body:has(#retry-print-output) > :not(#retry-print-output),
+  body:has(#retry-print-output) #retry-print::backdrop {display:none!important}
+  #retry-print-output {
+    page:retrySheet; display:block!important; max-width:none; width:auto; margin:0; padding:0;
+    height:auto; overflow:visible; position:static; --rp-text:#141414; --rp-note:#414141; --rp-rule:#a3a3a3;
+    background:white; font-size:10.5pt; line-height:1.43; color-scheme:light;
+  }
+  #retry-print-output :is(.rp-cover,.rp-edition,.rp-kind,.rp-key-title,.rp-note,.rp-answers h2,.rp-answer h5,.rp-spoken) {break-after:avoid}
+  #retry-print-output :is(.rp-item,.rp-bank,.rp-options li,.rp-kind,.rp-edition,.rp-cover) {break-inside:avoid}
+  #retry-print-output :is(p,li) {widows:2; orphans:2}
+  #retry-print-output .rp-passage {line-height:1.48}
+  #retry-print-output .rp-edition {margin-top:1.05em}
+  #retry-print-output .rp-kind {margin-top:1em}
+  #retry-print-output .rp-original {color:var(--rp-note); font-size:9pt; font-weight:500; text-decoration:underline}
+  #retry-print-output .rp-answers {break-before:page; padding:0; margin:0; border:0}
+  #retry-print-output .rp-answer {margin:.8em 0; break-inside:avoid}
+  #retry-print-output .rp-options {gap:.05em}
+  #retry-print-output .rp-listen .rp-options {grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.65em}
+}
+
+

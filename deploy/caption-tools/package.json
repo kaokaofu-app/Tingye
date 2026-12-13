@@ -1,0 +1,11 @@
+{
+  "name": "tingye-caption-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "media-captions": "1.0.4"
+  }
+}

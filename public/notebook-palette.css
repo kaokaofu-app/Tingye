@@ -1,0 +1,97 @@
+/* 听页、词页和研习室共用。日夜切换不改变文字层级，答对和答错各自保留语义色。 */
+:root {
+  --nb-paper: #fff;
+  --nb-card: #ffffff;
+  --nb-well: #f0f1f2;
+  --nb-rule: #e4e5e7;
+  --nb-ink: #18191a;
+  --nb-prose: #323437;
+  --nb-sub: #606369;
+  --nb-link: #232628;
+  --nb-mark: #176255;
+  --nb-on-mark: #fff;
+  --nb-action: var(--nb-ink);
+  --nb-on-action: var(--nb-paper);
+  --nb-good: #286143;
+  --nb-bad: #9b3b32;
+  --nb-radius: 16px;
+  --nb-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --nb-focus: var(--nb-mark);
+}
+:root:is([data-theme=dark], .dark) {
+  --nb-paper: #202122;
+  --nb-card: #242526;
+  --nb-well: #303132;
+  --nb-rule: #3e4041;
+  --nb-ink: #f5f5f5;
+  --nb-prose: #dedede;
+  --nb-sub: #b5b7ba;
+  --nb-link: #eceeef;
+  --nb-mark: #92d9ca;
+  --nb-on-mark: #112723;
+  --nb-good: #a1d4b3;
+  --nb-bad: #ffb1a0;
+}
+:root:is([data-look=warm], .tingye-workspace:not(.theme-snow,.dark), .tingye-workspace.theme-glass) {
+  --nb-paper: #f4f1eb;
+  --nb-card: #eeebe5;
+  --nb-well: #e5e1dc;
+  --nb-rule: #d9d4cb;
+  --nb-ink: #2e2b27;
+  --nb-prose: #3f3b35;
+  --nb-sub: #69635d;
+  --nb-link: var(--nb-prose);
+  --nb-mark: #b14635;
+  --nb-on-mark: white;
+  --nb-action: var(--nb-ink);
+  --nb-on-action: var(--nb-paper);
+  --nb-focus: var(--nb-mark);
+}
+:root:is([data-look=warm][data-theme=dark], .tingye-workspace.theme-glass.dark) {
+  --nb-paper: #1c1a17;
+  --nb-card: #24211e;
+  --nb-well: #2e2a26;
+  --nb-rule: #45403a;
+  --nb-ink: #ede8df;
+  --nb-prose: #d6d0c6;
+  --nb-sub: #b6afa6;
+  --nb-mark: #f39c88;
+  --nb-on-mark: #271a17;
+}
+:root {
+  --nb-tint: color-mix(in srgb, var(--nb-mark) 10%, var(--nb-paper));
+  --nb-good-bg: color-mix(in srgb, var(--nb-good) 11%, var(--nb-paper));
+  --nb-bad-bg: color-mix(in srgb, var(--nb-bad) 10%, var(--nb-paper));
+  --nb-glass: var(--nb-paper);
+  --nb-glass-raised: var(--nb-card);
+  --nb-glass-line: var(--nb-rule);
+  --nb-glass-shadow: none;
+  --nb-blur: none;
+  --nb-sky: #dce8ff;
+  --nb-sun: #c7e9e3;
+  --nb-atmosphere: none;
+}
+:root:is(.dark,[data-theme=dark]) {--nb-sky:#29395c;--nb-sun:#214849}
+/* Native 的雾面材质只用在导航和浮层。老浏览器以上面的实底为默认值。
+   不给 blur 加动画，每个页面也无需通过 JS 监听滚动或读取后面的像素。 */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  :root {
+    --nb-glass: color-mix(in srgb,var(--nb-paper) 73%,transparent);
+    --nb-glass-raised: color-mix(in srgb,var(--nb-paper) 86%,transparent);
+    --nb-glass-line: color-mix(in srgb,var(--nb-rule) 63%,transparent);
+    --nb-glass-shadow: inset 0 1px rgb(255 255 255 / .7), 0 3px 12px rgb(46 38 26 / .055);
+    --nb-blur: saturate(145%) blur(18px);
+  }
+  :root:is(.dark,[data-theme=dark]) {
+    --nb-glass-shadow: inset 0 1px rgb(255 255 255 / .13),0 3px 14px rgb(0 0 0 / .14);
+  }
+  /* 深浅阅读底色保持均匀，玻璃材质只出现在悬浮工具区域。 */
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active), print {
+  :root {
+    --nb-glass:var(--nb-paper)!important;--nb-glass-raised:var(--nb-card)!important;--nb-glass-line:var(--nb-rule)!important;
+    --nb-glass-shadow:none!important;--nb-blur:none!important;--nb-atmosphere:none!important;
+  }
+  /* 上游页面也有自带的 backdrop 工具类；系统偏好对这些控件同样有效。 */
+  :root *, :root *::before, :root *::after, :root *::backdrop {-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}

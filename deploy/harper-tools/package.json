@@ -1,0 +1,11 @@
+{
+  "name": "tingye-harper-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "harper.js": "3.2.0"
+  }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>来源与开源许可 · 听页</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <!-- 独立静态页，关闭脚本或未创建访客会话时也能核对许可。 -->
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/notebook-palette.css">
+  <script src="/theme.js"></script>
+  <style>
+    :root {
+      --paper:var(--nb-paper,#fff); --ink:var(--nb-ink,#18191a);
+      --prose:var(--nb-prose,#323437); --hint:var(--nb-sub,#606369);
+      --link:var(--nb-mark,#176255); --rule:var(--nb-rule,#e4e5e7);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --paper:#202122; --ink:#f5f5f5; --prose:#dedede; --hint:#b5b7ba;
+        --link:#92d9ca; --rule:#3e4041;
+      }
+    }
+    body {
+      margin: 0 auto; max-width: 44rem; padding: 1rem clamp(1.25rem,5vw,3rem) 3rem;
+      background: var(--paper); color: var(--prose); overflow-wrap: anywhere;
+      font:1rem/1.75 var(--nb-font,system-ui,sans-serif);
+    }
+    a {
+      color: var(--link); min-height: 44px; display: inline-flex; align-items: center;
+      text-underline-offset: .22em; text-decoration-thickness: 1px;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    h1,h2 { line-height: 1.35; color: var(--ink); margin: 0 0 .75rem; }
+    h1 { font-size: clamp(1.65rem,4.5vw,2.25rem); margin-top: 1.25rem; }
+    h2 { font-size: 1.2rem; }
+    p { margin: 0; }
+    p + p { margin-top: .5rem; }
+    .caption { color: var(--hint); font-size: .925rem; }
+    section { margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li + li { margin-top: 1rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; font-size: .94rem; margin-top: .25rem; }
+  </style>
+</head>
+<body>
+  <nav aria-label="网站导航"><a href="/">← 返回听页</a></nav>
+  <main>
+    <h1>来源与开源许可</h1>
+    <p class="caption">本页列出听页使用的学习材料、软件和设计资源。每项材料分别适用其来源所列的条款。</p>
+    <section>
+      <h2>学习材料</h2>
+      <ul>
+        <!-- BEGIN CET --><!-- END CET -->
+        <!-- BEGIN UBC -->
+        <li>
+          <p>开放教材 <span lang="en">Media Literacy</span> 中的 <span lang="en">The Bank</span>、<span lang="en">Too Good to Be True</span> 和 <span lang="en">Working Holiday</span> 由 Derek Coldwell、Manveen Kaur Singla 与英属哥伦比亚大学 Okanagan School of Education 提供（2024）。</p>
+          <p>听页保留原录音，在原题基础上补充逐句时间轴、中文译解和词条。原材料及改编内容均按 CC BY-NC-SA 4.0 共享，使用时须署名、注明改动、仅用于非商业目的，并以相同方式共享改编成果。</p>
+          <div class="links">
+            <a href="https://education.ok.ubc.ca/research-partnerships/english-as-an-additional-language/eal-oer/">UBC 教材出处</a>
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
+          </div>
+        </li>
+        <!-- END UBC -->
+      </ul>
+    </section>
+    <section>
+      <h2>练习与复习工具</h2>
+      <p>做题界面改编自决战四六级（CET通）。生词复习使用 ts-fsrs 与 srs-kit，原卷阅读使用 Mozilla PDF.js，设备连接使用 Kazuhiko Arase 的二维码编码器。</p>
+      <p>听力原句检索使用 MiniSearch，跟读波形采用 wavesurfer.js 的计算函数。写作对照使用 jsdiff，讲解排版使用 Marked。生词卡导出使用 sql.js 和 fflate，并参考 genanki 的牌组结构。</p>
+      <p>词表导入使用 Papa Parse。考后英文校对使用 Harper，首次使用时下载校对组件，文本在本设备内处理。两项功能都无需向外部服务发送学习内容。</p>
+      <p>本地精听使用 media-captions 解析字幕。音频和字幕仅在本机打开，离开后需要重新选择文件。主动收藏的词条会保存在当前浏览器的生词本里。</p>
+      <p>本地精读只在浏览器里提取 PDF 或文本中的文字。跟读对比使用 pitchy 和 fft.js，原声的音高轮廓预先提取，个人录音在本机处理，关闭即清除。曲线只供对照升降和停顿，不识别内容、不打分。</p>
+      <div class="links">
+        <a href="/practice/CET-LICENSE.txt">决战四六级许可</a>
+        <a href="/practice/THIRD-PARTY.txt">做题界面依赖</a>
+        <a href="/vendor/fsrs-LICENSE.txt">复习算法许可</a>
+        <a href="/vendor/ECDICT-LICENSE.txt">英汉词典 ECDICT 许可</a>
+        <a href="/atlas/NOTICE.txt">词光图文 · Word Atlas contributors — CC BY 4.0（分片与四级词头匹配）</a>
+        <a href="/vendor/pdfjs/LICENSE">PDF.js 许可</a>
+        <a href="/vendor/qr-encoder.LICENSE.txt">二维码许可</a>
+        <a href="/vendor/minisearch-LICENSE.txt">MiniSearch 许可</a>
+        <a href="/vendor/wavesurfer-LICENSE.txt">wavesurfer.js 许可</a>
+        <a href="/vendor/diff-LICENSE.txt">jsdiff 许可</a>
+        <a href="/vendor/marked-LICENSE.txt">Marked 许可</a>
+        <a href="/vendor/anki-LICENSE.txt">Anki 导出组件许可</a>
+        <a href="/vendor/papaparse-LICENSE.txt">Papa Parse 许可</a>
+        <a href="/vendor/captions-LICENSE.txt">media-captions 许可</a>
+        <a href="/vendor/pronunciation-LICENSE.txt">CMUdict 读音数据许可</a>
+        <a href="/vendor/pitchy-LICENSE.txt">pitchy 与 fft.js 许可</a>
+        <a href="/vendor/harper-LICENSE.txt">Harper 许可</a>
+      </div>
+    </section>
+    <section>
+      <h2>字体与图标</h2>
+      <p>听页对 Noto Serif SC 做了字形子集化，更名为 Tingye Reading。该字体子集仍按 SIL Open Font License 1.1 分发。部分操作图标来自 Phosphor Icons。</p>
+      <p lang="en" class="caption">© 2017-2023 Adobe (http://www.adobe.com/).<br>Copyright 2012 Google Inc. All Rights Reserved.</p>
+      <div class="links">
+        <a href="/vendor/NotoSerifSC-OFL.txt">字体许可全文</a>
+        <a href="/art/phosphor-LICENSE.txt">Phosphor 图标许可</a>
+      </div>
+    </section>
+    <!-- BEGIN STUDY_ROOM -->
+    <section>
+      <h2>听页研习室</h2>
+      <p>研习室基于 HKUDS 的 DeepTutor 开源项目改编。听页调整了中文界面、导航、访客笔记和题目交接。下方清单也列出了 BlockNote 对应版本的源码获取方式。</p>
+      <div class="links">
+        <a href="https://study.kaokaofu.top/legal/tingye.txt">版本与改动</a>
+        <a href="https://study.kaokaofu.top/legal/LICENSE">Apache 许可</a>
+        <a href="https://study.kaokaofu.top/legal/THIRD_PARTY_NOTICES.md">上游第三方声明</a>
+        <a href="https://study.kaokaofu.top/legal/DEPENDENCIES.txt">依赖许可与源码</a>
+      </div>
+    </section>
+    <!-- END STUDY_ROOM -->
+  </main>
+</body>
+</html>

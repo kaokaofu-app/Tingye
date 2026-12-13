@@ -1,0 +1,150 @@
+/* 重练用与主站相同的纸色、前景和两套主题。只有模态表面有阴影，正文区不再层层套卡片。 */
+html:has(#reading-retry[open]) { overflow: hidden; }
+#reading-retry {
+  --rr-pad: clamp(20px,2.45vw,36px);
+  width: min(1176px,calc(100vw - 48px)); height: min(866px,calc(100vh - 48px));
+  height: min(866px,calc(100dvh - 48px)); max-width:100%; max-height:100%; margin:auto; overflow:hidden;
+  padding:0; border:1px solid var(--nb-glass-line); border-radius:24px;
+  background:var(--nb-paper); color:var(--nb-ink); box-shadow:0 20px 92px rgb(21 23 33 / .16);
+  font:400 16px/1.55 var(--nb-font); overflow-wrap:anywhere; overscroll-behavior:contain;
+}
+#reading-retry[open] {display:flex; flex-direction:column}
+#reading-retry::backdrop {background:rgb(24 24 32 / .32); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px)}
+#reading-retry :is(h2,h3,h4,p) {margin:0}
+#reading-retry :is(button,a) {
+  min-height:44px; min-width:44px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  color:var(--nb-link); font:600 15px/1.45 var(--nb-font); border-radius:12px; padding:0 10px; text-decoration:none;
+}
+#reading-retry :is(button,a):focus-visible {outline:2px solid var(--nb-focus); outline-offset:1px}
+#reading-retry :focus-visible:is(h2,h4) {outline:0}
+#reading-retry .rr-head {
+  display:flex; gap:12px; align-items:center; padding:17px var(--rr-pad); flex:none;
+  background:var(--nb-atmosphere); border-bottom:1px solid var(--nb-rule);
+}
+#reading-retry .rr-head h2 {font-size:clamp(19px,2vw,23px); line-height:1.45; font-weight:690; letter-spacing:-.02em}
+#reading-retry .rr-head p:not(:empty) {margin-top:2px; color:var(--nb-sub); font-size:14px}
+#reading-retry .rr-counter {font-variant-numeric:tabular-nums; margin-inline-start:auto; font-size:14px; color:var(--nb-sub); white-space:nowrap}
+#reading-retry .rr-head button {background:var(--nb-card); color:var(--nb-prose); border-radius:50%}
+#reading-retry .rr-main {display:flex; flex-direction:column; min-height:0; flex:1}
+#reading-retry .rr-form {display:grid; grid-template-columns:minmax(0,1.36fr) minmax(360px,1fr); grid-template-rows:minmax(0,1fr) auto; flex:1; min-height:0}
+#reading-retry :is(.rr-switch,.rr-reader-prompt) {display:none}
+#reading-retry :is(.rr-article,.rr-side) {
+  min-height:0; padding:var(--rr-pad); overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  scrollbar-color:var(--nb-rule) transparent; outline-offset:-3px; scroll-padding-block:20px;
+}
+#reading-retry .rr-article {font-size:clamp(17px,1.42vw,19px); color:var(--nb-prose); line-height:1.78}
+#reading-retry .rr-article p+p {margin-top:1.08em}
+#reading-retry :is(.rr-article,.rr-context) :where(mark,.rr-blank) {
+  color:var(--nb-sub); font-size:.87em; padding:1px 8px; border-bottom:1px solid currentColor; font-variant-numeric:tabular-nums;
+}
+#reading-retry :is(.rr-article,.rr-context) mark {font-size:1em; font-weight:700; background:var(--nb-action); color:var(--nb-on-action); border-radius:5px}
+#reading-retry .rr-graded :is(.rr-article,.rr-context) mark {color:var(--nb-good); background:var(--nb-good-bg)}
+#reading-retry .rr-paragraph {display:grid; grid-template-columns:44px minmax(0,1fr); align-items:start; gap:12px}
+#reading-retry .rr-paragraph button {font-size:16px; margin-top:-4px; color:var(--nb-ink); background:var(--nb-card); opacity:1}
+#reading-retry .rr-paragraph button[aria-pressed=true] {color:var(--nb-on-action); background:var(--nb-action)}
+#reading-retry .rr-article [data-mark] {
+  background:var(--nb-tint); box-shadow:0 0 0 8px var(--nb-tint); border-radius:6px;
+}
+#reading-retry .rr-article [data-mark=right] {background:var(--nb-good-bg); box-shadow:0 0 0 8px var(--nb-good-bg)}
+#reading-retry .rr-article [data-mark=wrong] {background:var(--nb-bad-bg); box-shadow:0 0 0 8px var(--nb-bad-bg)}
+#reading-retry .rr-article [data-mark=right] button {color:var(--nb-good); background:var(--nb-paper)}
+#reading-retry .rr-article [data-mark=wrong] button {color:var(--nb-bad); background:var(--nb-paper)}
+#reading-retry .rr-side {display:flex; flex-direction:column; gap:20px; border-inline-start:1px solid var(--nb-rule)}
+#reading-retry .rr-side>* {flex:none}
+#reading-retry #rr-prompt {font-weight:640; letter-spacing:-.018em; font-size:clamp(18px,1.5vw,21px); line-height:1.48}
+#reading-retry .rr-hint {margin-top:8px; color:var(--nb-sub); font-size:14px}
+#reading-retry .rr-context {display:none}
+#reading-retry .rr-options {display:grid; gap:8px; margin-top:20px}
+#reading-retry [data-kind=blank] .rr-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+#reading-retry [data-kind=match] .rr-options {grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
+#reading-retry .rr-options label {position:relative; cursor:pointer}
+#reading-retry .rr-options input {position:absolute; width:1px; height:1px; opacity:0; inset:50% auto auto 8px}
+#reading-retry .rr-tile {
+  display:flex; align-items:baseline; gap:9px; border-radius:11px; padding:10px 12px; background:var(--nb-card);
+  height:100%; min-height:46px; color:var(--nb-prose); font-size:16px;
+}
+#reading-retry .rr-tile b {font:650 14px/1 var(--nb-font); color:var(--nb-sub)}
+#reading-retry [data-kind=match] .rr-tile {justify-content:center; align-items:center}
+#reading-retry .rr-options :checked+.rr-tile {background:var(--nb-tint); color:var(--nb-link); box-shadow:inset 0 0 0 1.5px var(--nb-link)}
+#reading-retry .rr-options input:focus-visible+.rr-tile {outline:2px solid var(--nb-focus); outline-offset:2px}
+#reading-retry .rr-options [data-mark=right] .rr-tile {background:var(--nb-good-bg); color:var(--nb-good); box-shadow:inset 0 0 0 1.5px var(--nb-good)}
+#reading-retry .rr-options [data-mark=wrong] .rr-tile {background:var(--nb-bad-bg); color:var(--nb-bad); box-shadow:inset 0 0 0 1.5px var(--nb-bad)}
+#reading-retry .rr-options :is(input:checked,.rr-graded input)+.rr-tile b {color:inherit}
+#reading-retry .rr-graded label {cursor:default}
+#reading-retry .rr-feedback {order:-1}
+#reading-retry .rr-feedback:empty {display:none}
+#reading-retry .rr-result h4 {font-weight:670; font-size:19px; color:var(--nb-bad)}
+#reading-retry .rr-result[data-right=true] h4 {color:var(--nb-good)}
+#reading-retry .rr-save {color:var(--nb-sub); font-size:14px; margin-top:5px}
+#reading-retry .rr-save[role=alert] {color:var(--nb-bad)}
+#reading-retry .rr-refs, #reading-retry .rr-study {display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; margin-top:12px}
+#reading-retry .rr-refs button {font-size:14px; background:var(--nb-card)}
+#reading-retry .rr-study {justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--nb-rule)}
+#reading-retry .rr-study :is(a,button) {padding-inline:5px}
+#reading-retry .rr-foot {
+  display:flex; grid-column:1/-1; align-items:center; padding:14px var(--rr-pad); gap:16px; border-top:1px solid var(--nb-rule);
+  background:var(--nb-glass-raised); font-size:14px; color:var(--nb-sub);
+}
+#reading-retry .rr-foot a {margin-left:-10px}
+#reading-retry .rr-foot .rr-primary {margin-inline-start:auto}
+#reading-retry .rr-primary {border-radius:999px; background:var(--nb-action); color:var(--nb-on-action); min-width:118px; padding-inline:20px}
+#reading-retry .rr-primary:disabled {opacity:1; background:var(--nb-well); color:var(--nb-sub)}
+#reading-retry .rr-state {margin:auto; padding:20px; text-align:center; color:var(--nb-sub)}
+#reading-retry .rr-state div {margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+@media (hover:hover) {
+  #reading-retry :is(button:enabled,a):hover {background:var(--nb-well); color:var(--nb-link)}
+  #reading-retry .rr-primary:enabled:hover {background:color-mix(in srgb,var(--nb-action) 88%,var(--nb-ink)); color:var(--nb-on-action)}
+  #reading-retry .rr-options label:hover input:enabled:not(:checked)+.rr-tile {background:var(--nb-well)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #reading-retry :is(button,a,.rr-tile) {transition:background-color .16s ease,color .16s ease}
+  #reading-retry .rr-graded .rr-feedback {animation:quiet-entry .25s var(--ease) both}
+}
+@media (max-width:960px) {
+  #reading-retry {--rr-pad:20px; width:calc(100vw - 24px); height:calc(100dvh - 24px)}
+  #reading-retry .rr-form {grid-template-columns:minmax(0,1fr) minmax(310px,.9fr)}
+  #reading-retry .rr-tile {padding-inline:9px; gap:7px}
+  #reading-retry .rr-side {container-type:inline-size}
+}
+@container (width < 319px) {
+  #reading-retry [data-kind=blank] .rr-options {grid-template-columns:1fr}
+}
+/* 窄屏只切换阅读面板，不卸载另一侧，回看原文时仍保留选择和滚动位置。 */
+@media (max-width:719px), (max-height:500px) {
+  #reading-retry {
+    width:100%; height:100vh; height:100dvh; border:0; border-radius:0;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  }
+}
+@media (max-width:719px) {
+  #reading-retry {--rr-pad:clamp(14px,4.5vw,22px)}
+  #reading-retry .rr-head {gap:9px; padding:12px var(--rr-pad); border:0}
+  #reading-retry .rr-head p:not(:empty) {font-size:13px}
+  #reading-retry .rr-counter {font-size:12px}
+  #reading-retry .rr-switch {display:flex; flex:none; gap:3px; margin-inline:var(--rr-pad); padding:3px; border-radius:14px; background:var(--nb-card)}
+  #reading-retry .rr-switch button {flex:1; border-radius:11px; font-weight:540; color:var(--nb-sub)}
+  #reading-retry .rr-switch button[aria-pressed=true] {background:var(--nb-paper); color:var(--nb-ink); font-weight:650; box-shadow:var(--nb-glass-shadow)}
+  #reading-retry .rr-form {grid-template-columns:minmax(0,1fr)}
+  #reading-retry [data-pane=article]:not(.rr-graded):has(.rr-reader-prompt) {grid-template-rows:auto minmax(0,1fr) auto}
+  #reading-retry [data-pane=article]:not(.rr-graded) .rr-reader-prompt {
+    display:block; margin:0 var(--rr-pad); padding-block:13px; border-bottom:1px solid var(--nb-rule); line-height:1.4;
+  }
+  #reading-retry .rr-reader-prompt strong {font-weight:620}
+  #reading-retry .rr-reader-prompt small {display:block; margin-top:5px; color:var(--nb-sub)}
+  #reading-retry .rr-side {border:0}
+  #reading-retry [data-pane=question] .rr-article, #reading-retry [data-pane=article] .rr-side {display:none}
+  #reading-retry .rr-context {display:block; font-size:16px; line-height:1.7; margin-top:12px; color:var(--nb-prose)}
+  #reading-retry .rr-foot {padding-block:10px calc(10px + env(safe-area-inset-bottom))}
+  #reading-retry .rr-foot span {display:none}
+  #reading-retry .rr-foot .rr-primary {padding-inline:16px}
+}
+@media (max-height:500px) {
+  #reading-retry .rr-head, #reading-retry .rr-foot {padding-block:5px}
+  #reading-retry .rr-head p {display:none}
+  #reading-retry [data-pane=article]:not(.rr-graded) .rr-reader-prompt {display:none}
+  #reading-retry [data-pane=article]:not(.rr-graded):has(.rr-reader-prompt) {grid-template-rows:minmax(0,1fr) auto}
+}
+@media (forced-colors:active) {
+  #reading-retry .rr-tile, #reading-retry button {border:1px solid ButtonText}
+  #reading-retry input:checked+.rr-tile, #reading-retry button[aria-pressed=true] {outline:2px solid Highlight}
+}
