@@ -8,11 +8,7 @@ HERE=Path(__file__).resolve().parent
 def install_navigation_performance(web,replace):
     """嵌入与独立访问共用原有页面；由适配层重放，避免改动供应商仓库后无法重建。"""
     shutil.copyfile(HERE/'room-list.ts',web/'lib/room-list.ts')
-    shell=web/'components/layout/AppShell.tsx'
-    # 兼容已经应用过早期预览的工作树。保留会话运行时的未读标记，只跳过隐藏的列表与渲染。
-    if '<StandaloneSidebar>' in shell.read_text('utf8'):
-        shell.write_text(shell.read_text('utf8').replace('import { StandaloneSidebar } from "./SharedNavigation";\n','')
-                         .replace('<StandaloneSidebar>{sidebar}</StandaloneSidebar>','{sidebar}'),encoding='utf8',newline='\n')
+    # 保留会话未读状态，只跳过未显示的侧栏列表。
     for name in ('UtilitySidebar','WorkspaceSidebar'):
         page=web/'components/sidebar'/f'{name}.tsx'
         replace(page,'import { subscribeSessionChanges } from "@/lib/session-events";',

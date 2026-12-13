@@ -4,14 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import shutil
 import subprocess
 
 PIN = "2aac45ea5de6252554d28e40085a88bd5c24c462"
 DATA = "080a07202e35f054d34489c4d197974eee97241e"
 ROOT = Path(__file__).resolve().parents[2]
 ATLAS = ROOT / "public" / "atlas"
-FOLIO = ROOT.parents[1] / "ciye-folio" / "cards"
 # 保留词义和语法信息，把四处特定考试的提示改成日常用法。
 GENERAL_TIPS = {
     "band": "a score band 指分数段。谈到音乐时，band 也可以指乐队。",
@@ -41,10 +39,9 @@ def build(repo, data_path, objects, preview):
         line.split() for line in git("ls-tree", "-r", PIN, "public/atlas/img/").splitlines())}
     if len(entries) != 7298 or len(images) != len(entries) or len({e["id"] for e in entries}) != len(entries):
         raise ValueError("条目数量不符")
-    # 复用词页已有的核心范围，重合标签只用于筛选，不改变原有推荐顺序。
-    vocab = (FOLIO / "vocab.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";")
-    levels = {x["w"].lower(): (1 if x["g"] == "core" else 2) for x in json.loads(vocab)["words"]
-              if x["g"] in ("core", "bridge", "extra")}
+    # 直接沿用随仓库发布的分级标记，不读取或改动其他应用。
+    catalogue=json.loads((ATLAS/"catalog.json").read_text("utf8"))
+    levels={row[1].lower():row[5] for row in catalogue["rows"] if row[5]}
     index = []
     output = preview or ATLAS
     output.mkdir(exist_ok=True, parents=True)
@@ -93,32 +90,6 @@ def build(repo, data_path, objects, preview):
     (output / "catalog.json").write_bytes(encode({"version": PIN, "illustrations":count, "rows": index}))
     print(len(index), "词条", count, "插图", sum(x[5]==1 for x in index), "四级核心重合",
           sum(x[5]==2 for x in index), "高中词表重合")
-    if preview:
-        return
-    sync()
-
-
-def sync():
-    # 词页独立发布，复制白名单，避免把 Git 目录、本机临时文件打包进去。
-    target = FOLIO / "atlas"
-    target.mkdir(exist_ok=True)
-    index = json.loads((ATLAS / "catalog.json").read_bytes())
-    if index["version"] != PIN or index["illustrations"] != 7298:
-        raise ValueError("仅能同步完整图册")
-    # 登录页和卡片使用同一份颜色令牌，词页的外观偏好还允许由系统自动选择。
-    palette = (ROOT / "public/notebook-palette.css").read_text(encoding="utf-8")
-    selector = ":root:is([data-theme=dark], .dark)"
-    dark = palette.split(selector + " {", 1)[1].split("}", 1)[0]
-    warm_selector = ":root:is([data-look=warm][data-theme=dark], .tingye-workspace.theme-glass.dark)"
-    warm_dark = palette.split(warm_selector + " {", 1)[1].split("}", 1)[0]
-    palette = palette.replace(selector, ':root[data-appearance="dark"]')
-    palette = palette.replace(warm_selector, ':root[data-look="warm"][data-appearance="dark"]')
-    palette += ('\n@media(prefers-color-scheme:dark){:root[data-appearance="system"]{' + dark +
-                '}:root[data-look="warm"][data-appearance="system"]{' + warm_dark + '}}\n')
-    (FOLIO.parent / "templates/notebook-palette.css").write_text(
-        "/* 从听页的 notebook-palette.css 同步，修改源文件后运行 build.py --sync。 */\n" + palette, encoding="utf-8")
-    for name in ["reader.js", "reader.css", "NOTICE.txt", *(f"{i}.atlas" for i in range(73)), "catalog.json"]:
-        shutil.copyfile(ATLAS / name, target / name)
 
 
 if __name__ == "__main__":
@@ -127,11 +98,7 @@ if __name__ == "__main__":
     parser.add_argument("--data", type=Path)
     parser.add_argument("--objects", type=Path)
     parser.add_argument("--preview", type=Path, help="只在临时目录验证数据")
-    parser.add_argument("--sync", action="store_true")
     args = parser.parse_args()
-    if args.sync:
-        sync()
-    else:
-        if not args.repo:
-            parser.error("需要提供词光仓库路径")
-        build(args.repo, args.data or args.repo/"data/word-atlas.json", args.objects or args.repo, args.preview)
+    if not args.repo:
+        parser.error("需要提供词光仓库路径")
+    build(args.repo, args.data or args.repo/"data/word-atlas.json", args.objects or args.repo, args.preview)

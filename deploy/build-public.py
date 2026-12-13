@@ -135,7 +135,7 @@ LINK = re.compile(r'<link rel="stylesheet" href="(?P<url>(?:/|\./)[\w./-]+\.css)
 def merge_sheets(file, sheets):
     """按原次序合并可相邻加载的样式。条件主题样式单列，开启时不改变层叠优先级。"""
     # Direct source checkout defaults to the open library with no remote study server.
-    html = file.read_text('utf-8').replace(' data-public-edition="open" data-study-room="pending"', '')
+    html = file.read_text('utf-8').replace(' data-study-room="pending"', '')
     if file.name=='index.html' and file.parent==PUBLIC:
         html=html.replace('class="brand" href="#bank"','class="brand" href="#papers"')
     before, separator, after = html.partition('<link rel="stylesheet" id="workspace-skin"')
